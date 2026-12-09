@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub Guardián Eco-Bot — Misión NEXUS-2026</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO · MISIÓN NEXUS-2026 (Alto Contraste WCAG AA)
+       ========================================================================== */
+    :root {
+      --bg-deep: #0b1120;
+      --bg-topbar: #0f172a;
+      --bg-surface: #16223a;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-a: #38bdf8;
+      --accent-a-bg: rgba(56, 189, 248, 0.15);
+      --accent-b: #10b981;
+      --accent-b-bg: rgba(16, 185, 129, 0.16);
+      --accent-c: #a855f7;
+      --accent-c-bg: rgba(168, 85, 247, 0.16);
+
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       ESTRUCTURA PRINCIPAL (SIN DOBLE SCROLL EXTERNO)
+       ========================================================================== */
+    .hub-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR ULTRA-COMPACTA (Máx. 64px en escritorio)
+       ========================================================================== */
+    .topbar {
+      flex-shrink: 0;
+      min-height: 56px;
+      max-height: 64px;
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title strong {
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-title span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--accent-a);
+      font-weight: 700;
+    }
+
+    /* Pestañas centrales */
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      outline: none;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent-a);
+      outline-offset: 1px;
+    }
+
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tab-btn[data-phase="a"] .tab-dot { background: var(--accent-a); }
+    .tab-btn[data-phase="b"] .tab-dot { background: var(--accent-b); }
+    .tab-btn[data-phase="c"] .tab-dot { background: var(--accent-c); }
+
+    .tab-btn.active[data-phase="a"] {
+      color: #e0f2fe;
+      background: var(--accent-a-bg);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .tab-btn.active[data-phase="b"] {
+      color: #d1fae5;
+      background: var(--accent-b-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .tab-btn.active[data-phase="c"] {
+      color: #f3e8ff;
+      background: var(--accent-c-bg);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .tab-check {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--emerald);
+      font-weight: 900;
+    }
+
+    .tab-btn.completed .tab-check {
+      display: inline-block;
+    }
+
+    /* Controles derechos */
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      min-height: 34px;
+    }
+
+    .ctrl-btn:hover {
+      background: #233354;
+      border-color: var(--accent-a);
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid var(--accent-a);
+      outline-offset: 1px;
+    }
+
+    .btn-progress {
+      background: var(--bg-deep);
+      border-color: var(--border-light);
+    }
+
+    .btn-progress.is-done {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: var(--text-primary);
+    }
+
+    .btn-progress.is-done .progress-counter {
+      background: rgba(16, 185, 129, 0.28);
+      color: #ecfdf5;
+    }
+
+    .btn-icon-only {
+      padding: 6px 9px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE PARA TABLET Y MÓVIL
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .brand-title {
+        display: none;
+      }
+      .ctrl-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        max-height: none;
+        flex-wrap: wrap;
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .tabs-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ==========================================================================
+       ÁREA PRINCIPAL DE IFRAMES (100% DEL ESPACIO RESTANTE)
+       ========================================================================== */
+    .stage {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-deep);
+      overflow: hidden;
+    }
+
+    .pane {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .pane.active {
+      display: block;
+    }
+
+    .pane iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background-color: var(--bg-deep);
+    }
+
+    /* Spinner de carga inicial */
+    .loader-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 5;
+      transition: opacity 0.2s ease;
+    }
+
+    .loader-overlay.hidden {
+      display: none;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: var(--accent-a);
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loader-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       MODAL GUÍA DE MISIÓN (SYSTEM CARD)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-topbar);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      max-width: 600px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1rem;
+      color: var(--accent-a);
+    }
+
+    .modal-intro {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .phase-guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase-guide-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-a);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .phase-guide-item.b { border-left-color: var(--accent-b); }
+    .phase-guide-item.c { border-left-color: var(--accent-c); }
+
+    .phase-guide-item strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-shell">
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR COMPACTA -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🤖</div>
+        <div class="brand-title">
+          <strong>Guardián Eco-Bot</strong>
+          <span>NEXUS-2026 · 3.º ESO</span>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS DE LAS 3 FASES -->
+      <nav class="tabs-nav" role="tablist" aria-label="Fases del Proyecto Guardián Eco-Bot">
+        <button
+          type="button"
+          id="tab-a"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="pane-a"
+          data-phase="a"
+          title="El Cuerpo y las Reglas · CYR.3.H.3 · Agentes simples"
+        >
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span>Fase A · Reglas</span>
+          <span class="tab-check" aria-label="Completada">✓</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-b"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pane-b"
+          data-phase="b"
+          title="La Visión del Agente · CYR.3.H.4 · ML Supervisado"
+        >
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span>Fase B · Visión</span>
+          <span class="tab-check" aria-label="Completada">✓</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-c"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pane-c"
+          data-phase="c"
+          title="El Cerebro Autónomo · CYR.3.H.5 · Aprendizaje por Refuerzo"
+        >
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span>Fase C · Cerebro</span>
+          <span class="tab-check" aria-label="Completada">✓</span>
+        </button>
+      </nav>
+
+      <!-- CONTROLES DE PROGRESO Y UTILIDAD -->
+      <div class="topbar-controls">
+        <button
+          type="button"
+          id="btnToggleComplete"
+          class="ctrl-btn btn-progress"
+          title="Marcar o desmarcar la fase actual como completada"
+        >
+          <span id="completeLabel">Marcar completada</span>
+          <span class="progress-counter" id="progressCounter">0/3</span>
+        </button>
+
+        <button
+          type="button"
+          id="btnReloadPhase"
+          class="ctrl-btn btn-icon-only"
+          title="Recargar solo la fase actual"
+          aria-label="Recargar fase actual"
+        >
+          🔄
+        </button>
+
+        <a
+          id="btnOpenExternal"
+          href="./fase-a.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ctrl-btn"
+          title="Abrir la fase actual en una pestaña nueva a pantalla completa"
+        >
+          ↗ <span class="ctrl-label">Pantalla completa</span>
+        </a>
+
+        <button
+          type="button"
+          id="btnGuide"
+          class="ctrl-btn btn-icon-only"
+          title="Guía de las 3 fases y System Card"
+          aria-label="Abrir guía del proyecto"
+        >
+          ❓
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENEDOR DE IFRAMES (LAZY-LOAD + KEEP-ALIVE) -->
+    <main class="stage">
+      <section id="pane-a" class="pane active" role="tabpanel" aria-labelledby="tab-a">
+        <div class="loader-overlay" id="loader-a">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loader-text">Cargando Fase A · El Cuerpo y las Reglas...</div>
+        </div>
+        <iframe
+          id="frame-a"
+          title="Fase A – El Cuerpo y las Reglas (CYR.3.H.3)"
+          allow="fullscreen; clipboard-write"
+        ></iframe>
+      </section>
+
+      <section id="pane-b" class="pane" role="tabpanel" aria-labelledby="tab-b">
+        <div class="loader-overlay" id="loader-b">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loader-text">Cargando Fase B · La Visión del Agente...</div>
+        </div>
+        <iframe
+          id="frame-b"
+          title="Fase B – La Visión del Agente (CYR.3.H.4)"
+          allow="fullscreen; clipboard-write"
+        ></iframe>
+      </section>
+
+      <section id="pane-c" class="pane" role="tabpanel" aria-labelledby="tab-c">
+        <div class="loader-overlay" id="loader-c">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loader-text">Cargando Fase C · El Cerebro Autónomo...</div>
+        </div>
+        <iframe
+          id="frame-c"
+          title="Fase C – El Cerebro Autónomo (CYR.3.H.5)"
+          allow="fullscreen; clipboard-write"
+        ></iframe>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL GUÍA DEL PROYECTO GUARDIÁN ECO-BOT -->
+  <div class="modal-overlay" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="guideTitle">🗺️ Guía del Proyecto Guardián Eco-Bot (System Card)</h2>
+        <button type="button" id="btnCloseGuide" class="ctrl-btn btn-icon-only" aria-label="Cerrar guía">✕</button>
+      </div>
+      <p class="modal-intro">
+        Completa las 3 fases en orden para construir y documentar vuestro agente autónomo. Puedes cambiar de pestaña libremente sin perder vuestro trabajo.
+      </p>
+      <div class="phase-guide-list">
+        <div class="phase-guide-item a">
+          <strong>Diapositiva 1 · Fase A: El Cuerpo y las Reglas (CYR.3.H.3)</strong>
+          Diseñad las reglas lógicas <em>SI / ENTONCES</em>, verificad la patrulla en el simulador y descargad el <strong>Diagrama de Flujo (PNG)</strong>.
+        </div>
+        <div class="phase-guide-item b">
+          <strong>Diapositiva 2 · Fase B: La Visión del Agente (CYR.3.H.4)</strong>
+          Entrenad el clasificador de residuos en <em>Google Teachable Machine</em>, superad el <strong>Duelo de Validación Cruzada (&gt;80%)</strong> y exportad la ficha PNG o el resumen.
+        </div>
+        <div class="phase-guide-item c">
+          <strong>Diapositiva 3 · Fase C: El Cerebro Autónomo (CYR.3.H.5)</strong>
+          Experimentad con el simulador de <em>Q-Learning</em>, configurad la <strong>Tabla de Recompensas</strong> evitando el <em>reward hacking</em> y copiad los resultados.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnCloseGuideOk" class="ctrl-btn" style="border-color: var(--accent-a); color: #e0f2fe;">
+          ¡Entendido, a trabajar!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ENRUTADOR UNIFICADO · PROYECTO GUARDIÁN ECO-BOT (NEXUS-2026)
+     * Lazy-load + Keep-alive + Deep Linking (?fase= / #fase-) + Progreso local
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'nexus2026_ecobot_progress';
+      const PHASES = {
+        a: { src: './fase-a.html', hash: '#fase-a', label: 'Fase A' },
+        b: { src: './fase-b.html', hash: '#fase-b', label: 'Fase B' },
+        c: { src: './fase-c.html', hash: '#fase-c', label: 'Fase C' }
+      };
+      const PHASE_ORDER = ['a', 'b', 'c'];
+
+      let activePhase = 'a';
+      const loadedFrames = { a: false, b: false, c: false };
+      let progress = loadProgress();
+
+      /* -----------------------------------------------------------------------
+         1. PERSISTENCIA DE PROGRESO (localStorage)
+         ----------------------------------------------------------------------- */
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { a: false, b: false, c: false };
+          const parsed = JSON.parse(raw);
+          return {
+            a: !!parsed.a,
+            b: !!parsed.b,
+            c: !!parsed.c
+          };
+        } catch (e) {
+          return { a: false, b: false, c: false };
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {
+          // Ignorar si el navegador bloquea storage en modo incógnito/iframe
+        }
+      }
+
+      function updateProgressUI() {
+        let count = 0;
+        PHASE_ORDER.forEach(p => {
+          const tab = document.getElementById(`tab-${p}`);
+          const isDone = !!progress[p];
+          tab.classList.toggle('completed', isDone);
+          if (isDone) count++;
+        });
+
+        const btn = document.getElementById('btnToggleComplete');
+        const label = document.getElementById('completeLabel');
+        const counter = document.getElementById('progressCounter');
+        const activeDone = !!progress[activePhase];
+
+        btn.classList.toggle('is-done', activeDone);
+        label.textContent = activeDone ? '✓ Fase completada' : 'Marcar completada';
+        counter.textContent = `${count}/3`;
+      }
+
+      /* -----------------------------------------------------------------------
+         2. ENRUTAMIENTO (DEEP LINKING) Y CAMBIO DE PESTAÑAS
+         ----------------------------------------------------------------------- */
+      function resolveInitialPhase() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const q = (params.get('fase') || '').toLowerCase();
+          if (PHASES[q]) return q;
+
+          const h = (window.location.hash || '').toLowerCase().replace('#', '');
+          if (h === 'fase-a' || h === 'a') return 'a';
+          if (h === 'fase-b' || h === 'b') return 'b';
+          if (h === 'fase-c' || h === 'c') return 'c';
+        } catch (e) {
+          // Fallback seguro
+        }
+        return 'a';
+      }
+
+      function loadIframeIfNeeded(phaseKey, forceReload = false) {
+        const frame = document.getElementById(`frame-${phaseKey}`);
+        const loader = document.getElementById(`loader-${phaseKey}`);
+        if (!loadedFrames[phaseKey] || forceReload) {
+          loader.classList.remove('hidden');
+          frame.onload = () => {
+            loader.classList.add('hidden');
+          };
+          frame.src = PHASES[phaseKey].src;
+          loadedFrames[phaseKey] = true;
+        }
+      }
+
+      function switchPhase(phaseKey, updateUrl = true) {
+        if (!PHASES[phaseKey]) return;
+        activePhase = phaseKey;
+
+        // Actualizar pestañas y paneles
+        PHASE_ORDER.forEach(p => {
+          const isTarget = p === phaseKey;
+          const tab = document.getElementById(`tab-${p}`);
+          const pane = document.getElementById(`pane-${p}`);
+          tab.classList.toggle('active', isTarget);
+          tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          tab.setAttribute('tabindex', isTarget ? '0' : '-1');
+          pane.classList.toggle('active', isTarget);
+        });
+
+        // Lazy-load del iframe
+        loadIframeIfNeeded(phaseKey, false);
+
+        // Actualizar botón "Pantalla completa / Abrir aparte"
+        const extBtn = document.getElementById('btnOpenExternal');
+        extBtn.href = PHASES[phaseKey].src;
+
+        // Actualizar indicador de progreso
+        updateProgressUI();
+
+        // Actualizar hash de URL sin recargar
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            window.history.replaceState(null, '', PHASES[phaseKey].hash);
+          } catch (e) {
+            // Ignorar en entornos restringidos
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         3. EVENTOS DE INTERFAZ Y ACCESIBILIDAD POR TECLADO
+         ----------------------------------------------------------------------- */
+      const tablist = document.querySelector('[role="tablist"]');
+
+      tablist.addEventListener('click', (e) => {
+        const btn = e.target.closest('[role="tab"]');
+        if (!btn) return;
+        switchPhase(btn.dataset.phase, true);
+      });
+
+      tablist.addEventListener('keydown', (e) => {
+        const currentIdx = PHASE_ORDER.indexOf(activePhase);
+        let nextIdx = currentIdx;
+
+        if (e.key === 'ArrowRight') {
+          nextIdx = (currentIdx + 1) % PHASE_ORDER.length;
+        } else if (e.key === 'ArrowLeft') {
+          nextIdx = (currentIdx - 1 + PHASE_ORDER.length) % PHASE_ORDER.length;
+        } else if (e.key === 'Home') {
+          nextIdx = 0;
+        } else if (e.key === 'End') {
+          nextIdx = PHASE_ORDER.length - 1;
+        } else {
+          return;
+        }
+
+        e.preventDefault();
+        const nextPhase = PHASE_ORDER[nextIdx];
+        switchPhase(nextPhase, true);
+        document.getElementById(`tab-${nextPhase}`).focus();
+      });
+
+      document.getElementById('btnToggleComplete').addEventListener('click', () => {
+        progress[activePhase] = !progress[activePhase];
+        saveProgress();
+        updateProgressUI();
+      });
+
+      document.getElementById('btnReloadPhase').addEventListener('click', () => {
+        loadIframeIfNeeded(activePhase, true);
+      });
+
+      // Modal Guía
+      const guideModal = document.getElementById('guideModal');
+      const closeGuide = () => guideModal.classList.remove('open');
+      document.getElementById('btnGuide').addEventListener('click', () => guideModal.classList.add('open'));
+      document.getElementById('btnCloseGuide').addEventListener('click', closeGuide);
+      document.getElementById('btnCloseGuideOk').addEventListener('click', closeGuide);
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) closeGuide();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeGuide();
+      });
+
+      // Escuchar cambios manuales de hash
+      window.addEventListener('hashchange', () => {
+        const p = resolveInitialPhase();
+        if (p !== activePhase) switchPhase(p, false);
+      });
+
+      // Inicialización
+      const initial = resolveInitialPhase();
+      switchPhase(initial, false);
+    })();
+  </script>
+</body>
+</html>

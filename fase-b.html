@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fase B – La Visión del Agente | Guardián Eco-Bot (NEXUS-2026)</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO · MISIÓN NEXUS-2026 (Alto Contraste DUA)
+       ========================================================================== */
+    :root {
+      --bg-deep: #0b1120;
+      --bg-main: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-inset: #0b1324;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #13223f 0%, var(--bg-deep) 55%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 12px;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       TARJETAS Y CABECERA DE MISIÓN
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(11, 17, 32, 0.96) 100%);
+      border-color: var(--border-light);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .mission-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #67e8f9;
+      background: var(--cyan-bg);
+      border: 1px solid rgba(6, 182, 212, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tm-note {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: rgba(6, 182, 212, 0.09);
+      border-left: 3px solid var(--cyan);
+      padding: 7px 11px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Barra de progreso */
+    .progress-wrap {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      color: var(--emerald);
+      font-size: 0.85rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       BOTONES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: #1e293b;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+      min-height: 38px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #27364d;
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      border-color: #22d3ee;
+      color: #06283d;
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #06b6d4, #22d3ee);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      color: #022c22;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #10b981, #34d399);
+    }
+
+    .btn-amber-outline {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .btn-amber-outline:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      min-height: 32px;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      min-height: 32px;
+    }
+
+    /* ==========================================================================
+       ENCABEZADOS DE SECCIÓN
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .step-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--cyan-bg);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       PASO 1: CATEGORÍAS DE RESIDUOS Y CHECKLIST
+       ========================================================================== */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .classes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .class-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 3px solid var(--cyan);
+    }
+
+    .class-card.yellow { border-top-color: var(--amber); }
+    .class-card.blue { border-top-color: #3b82f6; }
+    .class-card.green { border-top-color: var(--emerald); }
+
+    .class-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .class-icon {
+      font-size: 1.35rem;
+    }
+
+    .class-examples {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-size: 0.82rem;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-light);
+      background: #111c33;
+    }
+
+    .check-item.checked {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       PASO 2: MICRO-GUÍA VISUAL EN 3 PASOS
+       ========================================================================== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guide-step {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--emerald);
+      text-transform: uppercase;
+    }
+
+    .guide-step h3 {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .guide-step p {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       PASO 3: DUELO DE VALIDACIÓN CRUZADA (FORMULARIO + TABLA)
+       ========================================================================== */
+    .duel-intro {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      background: var(--bg-inset);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .url-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .url-row .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Tabla interactiva */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 0.82rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: rgba(30, 41, 59, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td .input, td select {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      background: #0f172a;
+    }
+
+    .conf-input {
+      width: 78px !important;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .badge-pass {
+      background: var(--emerald-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-fail {
+      background: var(--red-bg);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .del-row-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 5px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .del-row-btn:hover {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .duel-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .summary-pill.valid {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #6ee7b7;
+    }
+
+    .summary-pill.review {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: #fde68a;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       PASO 4: EXPORTACIÓN SYSTEM CARD
+       ========================================================================== */
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .export-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .feedback-bar {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald);
+      min-height: 20px;
+    }
+
+    /* ==========================================================================
+       BLOQUE COLAPSABLE: RETO DE AMPLIACIÓN (DUA)
+       ========================================================================== */
+    details.expert-box {
+      background: var(--bg-card);
+      border: 1px dashed rgba(6, 182, 212, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+    }
+
+    details.expert-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #67e8f9;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.expert-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .expert-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expert-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       MODAL GUÍA DUA: EVITAR OVERFITTING
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0f172a;
+      border: 1px solid var(--amber);
+      border-radius: var(--radius-lg);
+      max-width: 580px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.02rem;
+      color: #fcd34d;
+    }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .tip-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tip-item {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .tip-item strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ======================================================================
+         1. CABECERA DE MISIÓN
+         ====================================================================== -->
+    <header class="card hero-card">
+      <div class="hero-top">
+        <div>
+          <span class="mission-badge">FASE B · CYR.3.H.4 · APRENDIZAJE SUPERVISADO</span>
+          <h1 class="hero-title">👁️ La Visión del Agente (Eco-Bot)</h1>
+          <p class="hero-desc">
+            Entrena un clasificador visual de residuos en <strong>Google Teachable Machine</strong> con vuestro propio dataset y superad el <strong>Duelo de Validación Cruzada</strong> alcanzando más del <strong>80% de confianza</strong> ante objetos nuevos.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            🚀 Abrir Google Teachable Machine (Imagen) ↗
+          </a>
+          <button type="button" id="btnOverfittingGuide" class="btn btn-amber-outline">
+            🛡️ Guía DUA: Evitar Overfitting
+          </button>
+        </div>
+      </div>
+
+      <div class="tm-note">
+        <strong>ℹ️ Nota técnica:</strong> Teachable Machine se abre en una <strong>pestaña nueva</strong> para que el navegador permita el acceso a la webcam sin bloqueos de seguridad. Mantén esta ficha abierta para ir registrando vuestro progreso.
+      </div>
+
+      <div class="progress-wrap" aria-label="Progreso de la Fase B">
+        <div class="progress-header">
+          <span>Progreso del entrenamiento del dataset</span>
+          <span class="progress-pct" id="progressText">0% (0/4 hitos)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. PASO 1: DATASET DE ENTRENAMIENTO (3 CATEGORÍAS + CHECKLIST)
+         ====================================================================== -->
+    <section class="card" aria-label="Paso 1: Dataset de Entrenamiento">
+      <div class="section-header">
+        <h2 class="section-title"><span class="step-pill">PASO 1</span> Dataset de Entrenamiento (3 Categorías obligatorias)</h2>
+        <span style="font-size:0.78rem; color:var(--text-secondary);">Mínimo 30 muestras por clase</span>
+      </div>
+
+      <div class="classes-grid">
+        <article class="class-card yellow">
+          <div class="class-head"><span class="class-icon">🥤</span> Plástico / Envases</div>
+          <p class="class-examples">Botellas de agua, tapones, briks de zumo, envoltorios de plástico, envases de yogur.</p>
+        </article>
+        <article class="class-card blue">
+          <div class="class-head"><span class="class-icon">📄</span> Papel / Cartón</div>
+          <p class="class-examples">Folios, cajas pequeñas, cuadernos, cartulinas, bolsas de papel limpias.</p>
+        </article>
+        <article class="class-card green">
+          <div class="class-head"><span class="class-icon">🍎</span> Orgánico / Resto</div>
+          <p class="class-examples">Fruta, cáscaras, restos de almuerzo, servilletas de papel usadas.</p>
+        </article>
+      </div>
+
+      <div class="checklist" id="datasetChecklist">
+        <label class="check-item">
+          <input type="checkbox" data-check="0">
+          <span><strong>Cantidad mínima:</strong> Al menos 30 imágenes por cada una de las 3 clases.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check="1">
+          <span><strong>Variedad visual:</strong> Cambios de ángulo, distancia y condiciones de luz.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check="2">
+          <span><strong>Sin sesgos:</strong> Objetos reales o fotos variadas sin que la mano o el fondo sean protagonistas.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check="3">
+          <span><strong>Modelo publicado:</strong> Entrenado y exportado con enlace público en la nube.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PASO 2: MICRO-GUÍA VISUAL EN 3 PASOS
+         ====================================================================== -->
+    <section class="card" aria-label="Paso 2: Micro-guía de Teachable Machine">
+      <div class="section-header">
+        <h2 class="section-title"><span class="step-pill">PASO 2</span> Micro-guía rápida de Teachable Machine</h2>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-step">
+          <span class="guide-num">1 · Capturar</span>
+          <h3>Crea las 3 clases y recoge muestras</h3>
+          <p>Renombra las clases exactamente como <em>Plástico/Envases</em>, <em>Papel/Cartón</em> y <em>Orgánico/Resto</em>. Usa la webcam o sube fotos variadas.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">2 · Entrenar</span>
+          <h3>Pulsa «Preparar modelo»</h3>
+          <p>Espera a que termine el entrenamiento sin cambiar de pestaña y prueba en la vista previa en directo si distingue bien cada residuo.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">3 · Exportar</span>
+          <h3>Sube tu modelo y copia el enlace</h3>
+          <p>Pulsa <strong>Exportar modelo → Subir mi modelo</strong>. Copia el enlace público compartible (<code>https://teachablemachine.withgoogle.com/models/...</code>) y pégalo abajo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PASO 3: DUELO DE VALIDACIÓN CRUZADA (COEVALUACIÓN)
+         ====================================================================== -->
+    <section class="card" aria-label="Paso 3: Duelo de Validación Cruzada">
+      <div class="section-header">
+        <h2 class="section-title"><span class="step-pill">PASO 3</span> Registro del Duelo de Validación Cruzada (Coevaluación)</h2>
+      </div>
+
+      <div class="duel-intro">
+        <strong>⚔️ Dinámica de aula:</strong> Intercambiad vuestro enlace público con otro equipo. El equipo auditor intentará <em>«engañar»</em> a vuestro Eco-Bot mostrándole <strong>objetos nuevos que no estaban en el entrenamiento</strong>. Cada prueba solo se considera <strong>SUPERADA</strong> si acierta la clase con una confianza <strong>≥ 80%</strong>.
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="teamName">Vuestro equipo</label>
+          <input type="text" id="teamName" class="input" placeholder="Ej. Equipo Alfa" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="auditorName">Equipo auditor (quien os prueba)</label>
+          <input type="text" id="auditorName" class="input" placeholder="Ej. Equipo Beta" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="modelUrl">Enlace público de vuestro modelo Teachable Machine</label>
+          <div class="url-row">
+            <input type="url" id="modelUrl" class="input" placeholder="https://teachablemachine.withgoogle.com/models/...">
+            <a id="btnTestUrl" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="white-space:nowrap;">Probar enlace ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLA INTERACTIVA DE PRUEBAS -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Objeto de prueba (nuevo)</th>
+              <th>Clase real</th>
+              <th>Predicción del Eco-Bot</th>
+              <th>Confianza (%)</th>
+              <th>Estado (≥ 80%)</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="duelTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="duel-footer">
+        <button type="button" id="btnAddRow" class="btn btn-sm">+ Añadir prueba</button>
+        <div class="summary-pill review" id="duelSummary" aria-live="polite">
+          Resumen: 0/0 superadas · EN REVISIÓN
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="overfittingNotes">Diagnóstico de Overfitting y Mejoras aplicadas</label>
+        <textarea id="overfittingNotes" placeholder="Explica qué objetos engañaron al modelo durante el duelo (ej. confundió un brik con cartón por la luz) y cómo mejorasteis el dataset para corregirlo..."></textarea>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PASO 4: EXPORTACIÓN PARA LA DIAPOSITIVA 2 (SYSTEM CARD)
+         ====================================================================== -->
+    <section class="card" aria-label="Paso 4: Exportación para la Diapositiva 2">
+      <div class="section-header">
+        <h2 class="section-title"><span class="step-pill">PASO 4</span> Exportación para la Diapositiva 2 (System Card)</h2>
+      </div>
+
+      <div class="export-row">
+        <div class="export-btns">
+          <button type="button" id="btnCopySummary" class="btn btn-primary">
+            📋 Copiar resumen para Diapositiva 2
+          </button>
+          <button type="button" id="btnDownloadPNG" class="btn btn-emerald">
+            ⬇️ Descargar Ficha PNG (Diapositiva 2)
+          </button>
+        </div>
+        <button type="button" id="btnResetForm" class="btn btn-danger-ghost">
+          🗑️ Reiniciar ficha
+        </button>
+      </div>
+      <div class="feedback-bar" id="exportFeedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ======================================================================
+         6. BLOQUE COLAPSABLE: RETO DE AMPLIACIÓN (NIVEL EXPERTO · DUA)
+         ====================================================================== -->
+    <details class="expert-box">
+      <summary>
+        <span>⚡ Reto de Ampliación (Nivel Experto · DUA): Conecta tu IA con Scratch</span>
+        <span style="font-size:0.75rem; color:var(--text-secondary);">Desplegar ▼</span>
+      </summary>
+      <div class="expert-content">
+        <p>
+          ¿Habéis terminado antes y vuestro modelo supera el 80% de confianza? Podéis dar un paso más y conectar vuestro enlace de <strong>Teachable Machine</strong> con un editor de Scratch compatible con extensiones de IA (como <strong>Stretch3</strong> o <strong>Adacraft</strong>):
+        </p>
+        <ol style="padding-left:18px; display:flex; flex-direction:column; gap:4px;">
+          <li>Abrid el editor y añadid la extensión <strong>TM2Scratch / Teachable Machine</strong>.</li>
+          <li>Pegad vuestro enlace público del modelo en el bloque de configuración de la extensión.</li>
+          <li>Programad un personaje del <em>Eco-Bot</em> para que diga en voz alta a qué contenedor va cada residuo en cuanto la cámara lo detecte.</li>
+        </ol>
+        <div class="expert-links">
+          <a href="https://stretch3.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Abrir Stretch3 (Scratch + IA) ↗</a>
+          <a href="https://www.adacraft.org/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Abrir Adacraft ↗</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ========================================================================
+       MODAL GUÍA DUA: EVITAR OVERFITTING
+       ======================================================================== -->
+  <div class="modal-overlay" id="overfittingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">🛡️ Guía DUA: Cómo evitar el Overfitting (Sobreajuste)</h2>
+        <button type="button" id="btnCloseModal" class="btn btn-sm">✕ Cerrar</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-secondary);">
+        El <strong>overfitting</strong> ocurre cuando la IA «memoriza» las fotos exactas del entrenamiento en lugar de aprender los rasgos generales del residuo. Sigue estas 4 reglas de oro:
+      </p>
+      <div class="tip-grid">
+        <div class="tip-item">
+          <strong>💡 1. Cambia la iluminación</strong>
+          Haz capturas con luz natural, con sombra y bajo la luz del aula para que no dependa del brillo.
+        </div>
+        <div class="tip-item">
+          <strong>🔄 2. Varía ángulos y distancias</strong>
+          Gira el objeto, acércalo y aléjalo. Si siempre muestras una botella de pie, fallará si la ven tumbada.
+        </div>
+        <div class="tip-item">
+          <strong>🖼️ 3. Cambia el fondo</strong>
+          No saques todas las fotos de plástico sobre la mesa azul y las de papel sobre la pared blanca, o aprenderá el color del fondo.
+        </div>
+        <div class="tip-item">
+          <strong>✋ 4. Esconde manos y ropa</strong>
+          Si siempre sujetas el residuo con la misma mano o manga, el modelo asociará tu sudadera con esa categoría.
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <button type="button" id="btnCloseModalOk" class="btn btn-primary btn-sm">¡Entendido, a entrenar!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * GUARDIÁN ECO-BOT · FASE B (CYR.3.H.4 - APRENDIZAJE SUPERVISADO)
+     * Persistencia localStorage + Duelo de Validación + Exportación PNG Canvas
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'nexus2026_fase_b_v1';
+      const CLASSES = ['Plástico / Envases', 'Papel / Cartón', 'Orgánico / Resto'];
+
+      function getDefaultState() {
+        return {
+          checks: [false, false, false, false],
+          teamName: '',
+          auditorName: '',
+          modelUrl: '',
+          overfittingNotes: '',
+          tests: [
+            { item: 'Botella de agua aplastada', real: 'Plástico / Envases', pred: 'Plástico / Envases', conf: 92 },
+            { item: 'Bola de papel arrugado', real: 'Papel / Cartón', pred: 'Papel / Cartón', conf: 86 },
+            { item: 'Cáscara de plátano', real: 'Orgánico / Resto', pred: 'Plástico / Envases', conf: 64 }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let resetConfirmArmed = false;
+      let resetTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...getDefaultState(),
+            ...parsed,
+            checks: Array.isArray(parsed.checks) && parsed.checks.length === 4 ? parsed.checks : [false, false, false, false],
+            tests: Array.isArray(parsed.tests) && parsed.tests.length > 0 ? parsed.tests : getDefaultState().tests
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignorar si localStorage está restringido en iframe privado
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         1. CHECKLIST Y BARRA DE PROGRESO
+         ----------------------------------------------------------------------- */
+      function updateProgressUI() {
+        const checkboxes = document.querySelectorAll('#datasetChecklist input[type="checkbox"]');
+        let done = 0;
+        checkboxes.forEach((cb, i) => {
+          cb.checked = !!state.checks[i];
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+          if (cb.checked) done++;
+        });
+        const pct = Math.round((done / 4) * 100);
+        document.getElementById('progressBar').style.width = `${pct}%`;
+        document.getElementById('progressText').textContent = `${pct}% (${done}/4 hitos)`;
+      }
+
+      /* -----------------------------------------------------------------------
+         2. VALIDACIÓN DE URL Y CAMPOS DEL FORMULARIO
+         ----------------------------------------------------------------------- */
+      function isValidHttpUrl(str) {
+        try {
+          const u = new URL(str.trim());
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function updateUrlButton() {
+        const btn = document.getElementById('btnTestUrl');
+        const valid = isValidHttpUrl(state.modelUrl);
+        if (valid) {
+          btn.href = state.modelUrl.trim();
+          btn.style.pointerEvents = 'auto';
+          btn.style.opacity = '1';
+        } else {
+          btn.href = '#';
+          btn.style.pointerEvents = 'none';
+          btn.style.opacity = '0.45';
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         3. TABLA INTERACTIVA DEL DUELO DE VALIDACIÓN CRUZADA
+         ----------------------------------------------------------------------- */
+      function evaluateTest(t) {
+        const confNum = Number(t.conf);
+        return t.real === t.pred && !Number.isNaN(confNum) && confNum >= 80;
+      }
+
+      function getDuelStats() {
+        const total = state.tests.length;
+        const passed = state.tests.filter(evaluateTest).length;
+        const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
+        const isValidated = total > 0 && passed === total;
+        return { total, passed, pct, isValidated };
+      }
+
+      function updateDuelSummaryUI() {
+        const stats = getDuelStats();
+        const pill = document.getElementById('duelSummary');
+        pill.className = 'summary-pill ' + (stats.isValidated ? 'valid' : 'review');
+        pill.textContent = stats.isValidated
+          ? `✅ ${stats.passed}/${stats.total} superadas (${stats.pct}%) · VALIDADO >80%`
+          : `⚠️ ${stats.passed}/${stats.total} superadas (${stats.pct}%) · EN REVISIÓN`;
+      }
+
+      function renderDuelTable() {
+        const tbody = document.getElementById('duelTableBody');
+        tbody.innerHTML = '';
+
+        state.tests.forEach((t, idx) => {
+          const passed = evaluateTest(t);
+          const tr = document.createElement('tr');
+
+          const optionsReal = CLASSES.map(c => `<option value="${c}" ${t.real === c ? 'selected' : ''}>${c}</option>`).join('');
+          const optionsPred = CLASSES.map(c => `<option value="${c}" ${t.pred === c ? 'selected' : ''}>${c}</option>`).join('');
+
+          tr.innerHTML = `
+            <td>
+              <input type="text" class="input" data-idx="${idx}" data-field="item" value="${escapeHtml(t.item)}" placeholder="Nombre del objeto">
+            </td>
+            <td>
+              <select data-idx="${idx}" data-field="real">${optionsReal}</select>
+            </td>
+            <td>
+              <select data-idx="${idx}" data-field="pred">${optionsPred}</select>
+            </td>
+            <td>
+              <input type="number" class="input conf-input" data-idx="${idx}" data-field="conf" min="0" max="100" value="${t.conf}">
+            </td>
+            <td>
+              <span class="status-badge ${passed ? 'badge-pass' : 'badge-fail'}" id="badge-${idx}">
+                ${passed ? 'SUPERADO' : 'FALLO / ENGAÑADO'}
+              </span>
+            </td>
+            <td>
+              <button type="button" class="del-row-btn" data-del="${idx}" title="Eliminar fila">✕</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        updateDuelSummaryUI();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* -----------------------------------------------------------------------
+         4. EXPORTACIÓN: COPIAR RESUMEN Y DESCARGAR FICHA PNG (CANVAS)
+         ----------------------------------------------------------------------- */
+      function showFeedback(msg, isError = false) {
+        const el = document.getElementById('exportFeedback');
+        el.style.color = isError ? '#f87171' : '#10b981';
+        el.textContent = msg;
+        setTimeout(() => { el.textContent = ''; }, 3600);
+      }
+
+      function copySummaryToClipboard() {
+        const stats = getDuelStats();
+        const team = state.teamName.trim() || 'Equipo Sin Nombre';
+        const auditor = state.auditorName.trim() || 'Sin especificar';
+        const url = state.modelUrl.trim() || 'Pendiente de pegar enlace';
+        const notes = state.overfittingNotes.trim() || 'Sin observaciones registradas.';
+
+        const lines = [
+          '=== SYSTEM CARD DEL ECO-BOT · DIAPOSITIVA 2 (FASE B: VISIÓN ARTIFICIAL) ===',
+          `Equipo: ${team} | Equipo auditor: ${auditor}`,
+          `Enlace del modelo Teachable Machine: ${url}`,
+          `Estado de validación: ${stats.isValidated ? 'VALIDADO >80%' : 'EN REVISIÓN'} (${stats.passed}/${stats.total} pruebas superadas)`,
+          '',
+          'RESULTADOS DEL DUELO DE VALIDACIÓN CRUZADA:'
+        ];
+
+        state.tests.forEach((t, i) => {
+          const ok = evaluateTest(t) ? 'SUPERADO' : 'FALLO / ENGAÑADO';
+          lines.push(`${i + 1}. ${t.item || 'Objeto'} | Real: ${t.real} | Predicción: ${t.pred} (${t.conf}%) -> ${ok}`);
+        });
+
+        lines.push('');
+        lines.push('DIAGNÓSTICO DE OVERFITTING Y MEJORAS:');
+        lines.push(notes);
+
+        const ta = document.createElement('textarea');
+        ta.value = lines.join('\n');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showFeedback('✓ Resumen copiado al portapapeles. ¡Pégalo en vuestra Diapositiva 2!');
+        } catch (e) {
+          showFeedback('No se pudo copiar automáticamente.', true);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || '').split(/\s+/);
+        let line = '';
+        let lineCount = 0;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line ? line + ' ' + words[n] : words[n];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            ctx.fillText(line, x, y + lineCount * lineHeight);
+            line = words[n];
+            lineCount++;
+            if (lineCount >= maxLines - 1) break;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, y + lineCount * lineHeight);
+        }
+      }
+
+      function downloadSystemCardPNG() {
+        const stats = getDuelStats();
+        const team = state.teamName.trim() || 'Equipo Sin Nombre';
+        const auditor = state.auditorName.trim() || 'Sin especificar';
+        const url = state.modelUrl.trim() || 'Enlace pendiente';
+        const notes = state.overfittingNotes.trim() || 'Sin notas de overfitting registradas.';
+
+        const W = 1120;
+        const rowsToShow = state.tests.slice(0, 6);
+        const H = 680 + Math.max(0, rowsToShow.length - 3) * 38;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Fondo oscuro NEXUS-2026
+        ctx.fillStyle = '#0b1120';
+        ctx.fillRect(0, 0, W, H);
+
+        // Borde exterior
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(12, 12, W - 24, H - 24);
+
+        // Cabecera
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(14, 14, W - 28, 112);
+
+        ctx.fillStyle = '#06b6d4';
+        ctx.font = '800 15px ui-monospace, monospace';
+        ctx.fillText('SYSTEM CARD · GUARDIÁN ECO-BOT · FASE B (CYR.3.H.4)', 40, 50);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 28px system-ui, sans-serif';
+        ctx.fillText(`La Visión del Agente — ${team}`, 40, 88);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 15px system-ui, sans-serif';
+        ctx.fillText(`Equipo auditor: ${auditor}`, 40, 112);
+
+        // Sello de estado
+        const sealBg = stats.isValidated ? '#10b981' : '#f59e0b';
+        const sealTxt = stats.isValidated ? `✅ VALIDADO >80% (${stats.passed}/${stats.total})` : `⚠️ EN REVISIÓN (${stats.passed}/${stats.total})`;
+        ctx.fillStyle = sealBg;
+        ctx.beginPath();
+        ctx.roundRect(W - 330, 42, 290, 48, 24);
+        ctx.fill();
+        ctx.fillStyle = '#022c22';
+        ctx.font = '800 16px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(sealTxt, W - 185, 72);
+        ctx.textAlign = 'left';
+
+        // Bloque enlace del modelo
+        ctx.fillStyle = '#111c33';
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(40, 146, W - 80, 58, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#67e8f9';
+        ctx.font = '800 12px ui-monospace, monospace';
+        ctx.fillText('ENLACE PÚBLICO DEL MODELO (GOOGLE TEACHABLE MACHINE):', 58, 168);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 14px ui-monospace, monospace';
+        const shortUrl = url.length > 96 ? url.slice(0, 93) + '...' : url;
+        ctx.fillText(shortUrl, 58, 191);
+
+        // Tabla de resultados del duelo
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 17px system-ui, sans-serif';
+        ctx.fillText('Resultados del Duelo de Validación Cruzada', 40, 238);
+
+        const tableY = 254;
+        const tableH = 40 + rowsToShow.length * 38;
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#334155';
+        ctx.beginPath();
+        ctx.roundRect(40, tableY, W - 80, tableH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Encabezados de tabla
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(41, tableY + 1, W - 82, 36);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '800 12px ui-monospace, monospace';
+        ctx.fillText('OBJETO DE PRUEBA', 56, tableY + 24);
+        ctx.fillText('CLASE REAL', 340, tableY + 24);
+        ctx.fillText('PREDICCIÓN ECO-BOT', 560, tableY + 24);
+        ctx.fillText('CONFIANZA', 785, tableY + 24);
+        ctx.fillText('ESTADO', 910, tableY + 24);
+
+        rowsToShow.forEach((t, i) => {
+          const ry = tableY + 38 + i * 38;
+          if (i > 0) {
+            ctx.strokeStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.moveTo(41, ry);
+            ctx.lineTo(W - 41, ry);
+            ctx.stroke();
+          }
+          const ok = evaluateTest(t);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '600 14px system-ui, sans-serif';
+          const itemTxt = (t.item || 'Objeto').slice(0, 28);
+          ctx.fillText(itemTxt, 56, ry + 24);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillText(t.real, 340, ry + 24);
+          ctx.fillText(t.pred, 560, ry + 24);
+          ctx.font = '800 14px ui-monospace, monospace';
+          ctx.fillText(`${t.conf}%`, 800, ry + 24);
+
+          ctx.fillStyle = ok ? '#10b981' : '#ef4444';
+          ctx.fillText(ok ? 'SUPERADO' : 'FALLO', 910, ry + 24);
+        });
+
+        // Bloque Diagnóstico de Overfitting
+        const diagY = tableY + tableH + 24;
+        const diagH = H - diagY - 36;
+        ctx.fillStyle = '#111c33';
+        ctx.strokeStyle = '#334155';
+        ctx.beginPath();
+        ctx.roundRect(40, diagY, W - 80, diagH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = '800 14px ui-monospace, monospace';
+        ctx.fillText('DIAGNÓSTICO DE OVERFITTING Y MEJORAS DEL DATASET:', 58, diagY + 28);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '500 15px system-ui, sans-serif';
+        wrapCanvasText(ctx, notes, 58, diagY + 56, W - 116, 22, 4);
+
+        const link = document.createElement('a');
+        link.download = 'fase-b-system-card.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        showFeedback('✓ Ficha descargada: fase-b-system-card.png');
+      }
+
+      /* -----------------------------------------------------------------------
+         5. INICIALIZACIÓN Y EVENTOS
+         ----------------------------------------------------------------------- */
+      function hydrateForm() {
+        document.getElementById('teamName').value = state.teamName;
+        document.getElementById('auditorName').value = state.auditorName;
+        document.getElementById('modelUrl').value = state.modelUrl;
+        document.getElementById('overfittingNotes').value = state.overfittingNotes;
+        updateProgressUI();
+        updateUrlButton();
+        renderDuelTable();
+      }
+
+      document.getElementById('datasetChecklist').addEventListener('change', (e) => {
+        if (e.target.matches('input[type="checkbox"]')) {
+          const idx = parseInt(e.target.dataset.check, 10);
+          state.checks[idx] = e.target.checked;
+          saveState();
+          updateProgressUI();
+        }
+      });
+
+      document.getElementById('teamName').addEventListener('input', (e) => {
+        state.teamName = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('auditorName').addEventListener('input', (e) => {
+        state.auditorName = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('modelUrl').addEventListener('input', (e) => {
+        state.modelUrl = e.target.value;
+        saveState();
+        updateUrlButton();
+      });
+
+      document.getElementById('overfittingNotes').addEventListener('input', (e) => {
+        state.overfittingNotes = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('duelTableBody').addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el.dataset.field) return;
+        const idx = parseInt(el.dataset.idx, 10);
+        const field = el.dataset.field;
+        if (field === 'conf') {
+          let val = parseInt(el.value, 10);
+          if (Number.isNaN(val)) val = 0;
+          val = Math.max(0, Math.min(100, val));
+          state.tests[idx][field] = val;
+        } else {
+          state.tests[idx][field] = el.value;
+        }
+        saveState();
+
+        const passed = evaluateTest(state.tests[idx]);
+        const badge = document.getElementById(`badge-${idx}`);
+        if (badge) {
+          badge.className = 'status-badge ' + (passed ? 'badge-pass' : 'badge-fail');
+          badge.textContent = passed ? 'SUPERADO' : 'FALLO / ENGAÑADO';
+        }
+        updateDuelSummaryUI();
+      });
+
+      document.getElementById('duelTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del]');
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.del, 10);
+        state.tests.splice(idx, 1);
+        saveState();
+        renderDuelTable();
+      });
+
+      document.getElementById('btnAddRow').addEventListener('click', () => {
+        state.tests.push({
+          item: '',
+          real: CLASSES[0],
+          pred: CLASSES[0],
+          conf: 85
+        });
+        saveState();
+        renderDuelTable();
+      });
+
+      document.getElementById('btnCopySummary').addEventListener('click', copySummaryToClipboard);
+      document.getElementById('btnDownloadPNG').addEventListener('click', downloadSystemCardPNG);
+
+      // Reinicio en dos clics (sin usar confirm())
+      const btnReset = document.getElementById('btnResetForm');
+      btnReset.addEventListener('click', () => {
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true;
+          btnReset.textContent = '⚠️ ¿Seguro? Pulsa otra vez';
+          resetTimer = setTimeout(() => {
+            resetConfirmArmed = false;
+            btnReset.textContent = '🗑️ Reiniciar ficha';
+          }, 3500);
+          return;
+        }
+        clearTimeout(resetTimer);
+        resetConfirmArmed = false;
+        btnReset.textContent = '🗑️ Reiniciar ficha';
+        state = getDefaultState();
+        saveState();
+        hydrateForm();
+        showFeedback('✓ Ficha reiniciada correctamente.');
+      });
+
+      // Modal Guía Overfitting
+      const modal = document.getElementById('overfittingModal');
+      const closeModal = () => modal.classList.remove('open');
+      document.getElementById('btnOverfittingGuide').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+      document.getElementById('btnCloseModalOk').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      hydrateForm();
+    })();
+  </script>
+</body>
+</html>
