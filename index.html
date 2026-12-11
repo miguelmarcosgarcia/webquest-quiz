@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Hub Guardián Eco-Bot — Misión NEXUS-2026</title>
     <!-- Modo compacto y control de overflow para Google Sites -->
     <script>
         (function () {
@@ -10,8 +14,8 @@
         })();
     </script>
     <style>
-        /* Evita scroll interno en los sub-iframes de las fases */
-        iframe {
+        /* Evita scroll interno en los sub-iframes cuando está incrustado */
+        html.is-embedded iframe {
             width: 100%;
             border: 0;
             display: block;
@@ -26,6 +30,18 @@
             overflow-x: hidden !important;
             overflow-y: visible !important;
             margin: 0 !important;
+        }
+
+        html.is-embedded .hub-shell,
+        html.is-embedded .stage {
+            height: auto !important;
+            width: 100% !important;
+            overflow: visible !important;
+        }
+
+        html.is-embedded .pane {
+            position: relative !important;
+            height: auto !important;
         }
 
         html.is-embedded header,
@@ -48,10 +64,6 @@
             max-width: 100% !important;
         }
     </style>
-    <head>
-        <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Hub Guardián Eco-Bot — Misión NEXUS-2026</title>
                 <style>
                     /* ==========================================================================
                      VARIABLES DE DISEÑO · MISIÓN NEXUS-2026 (Alto Contraste WCAG AA)
@@ -499,103 +511,6 @@
                     }
                 </style>
     </head>
-    <!-- Sincronización automática de altura de sub-iframes -->
-    <script>
-      (function () {
-        const isEmbedded = document.documentElement.classList.contains('is-embedded');
-        const iframes = Array.from(document.querySelectorAll('iframe'));
-
-        function injectChildStyles(doc) {
-          if (!doc || !doc.head || doc.getElementById('nexus-sync-style')) return;
-          const style = doc.createElement('style');
-          style.id = 'nexus-sync-style';
-          style.textContent = `
-            html, body {
-              height: auto !important;
-              min-height: 0 !important;
-              overflow: hidden !important;
-            }
-            ${isEmbedded ? `
-              body { padding: 10px 14px !important; }
-              header, .header, .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
-            ` : ''}
-          `;
-          doc.head.appendChild(style);
-        }
-
-        function syncIframeHeight(iframe) {
-          if (!iframe || iframe.offsetParent === null) return; // Ignora pestañas ocultas
-          try {
-            const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-            if (!doc || !doc.body) return;
-
-            injectChildStyles(doc);
-
-            const nextHeight = Math.ceil(
-              Math.max(
-                doc.body.scrollHeight,
-                doc.body.offsetHeight,
-                doc.documentElement ? doc.documentElement.offsetHeight : 0
-              )
-            ) + 6;
-
-            const currentHeight = parseInt(iframe.style.height, 10) || 0;
-            if (nextHeight > 100 && Math.abs(currentHeight - nextHeight) > 2) {
-              iframe.style.height = nextHeight + 'px';
-            }
-          } catch (e) {
-            // Ignora errores si se cargase un recurso externo
-          }
-        }
-
-        function bindIframeObservers(iframe) {
-          iframe.setAttribute('scrolling', 'no');
-
-          const attachInternalObservers = () => {
-            syncIframeHeight(iframe);
-            try {
-              const doc = iframe.contentDocument || iframe.contentWindow.document;
-              if (!doc || !doc.body || iframe.dataset.observed === '1') return;
-              iframe.dataset.observed = '1';
-
-              if ('ResizeObserver' in window) {
-                const ro = new ResizeObserver(() => syncIframeHeight(iframe));
-                ro.observe(doc.body);
-              }
-              const mo = new MutationObserver(() => syncIframeHeight(iframe));
-              mo.observe(doc.body, { childList: true, subtree: true, attributes: true });
-            } catch (e) {}
-          };
-
-          iframe.addEventListener('load', attachInternalObservers);
-
-          // Detecta cambio de pestaña o carga diferida (data-src -> src)
-          const visibilityObserver = new MutationObserver(() => {
-            requestAnimationFrame(() => syncIframeHeight(iframe));
-            setTimeout(() => syncIframeHeight(iframe), 120);
-          });
-          visibilityObserver.observe(iframe, {
-            attributes: true,
-            attributeFilter: ['style', 'class', 'hidden', 'src']
-          });
-          if (iframe.parentElement) {
-            visibilityObserver.observe(iframe.parentElement, {
-              attributes: true,
-              attributeFilter: ['style', 'class', 'hidden']
-            });
-          }
-
-          attachInternalObservers();
-        }
-
-        iframes.forEach(bindIframeObservers);
-
-        window.addEventListener('resize', () => iframes.forEach(syncIframeHeight));
-        document.addEventListener('click', () => {
-          setTimeout(() => iframes.forEach(syncIframeHeight), 60);
-        });
-      })();
-    </script>
     <body>
         <div class="hub-shell">
             <!-- BARRA DE NAVEGACIÓN SUPERIOR COMPACTA -->
@@ -973,6 +888,102 @@
                 const initial = resolveInitialPhase();
                 switchPhase(initial, false);
             })();
+        </script>
+        <!-- Sincronización automática de altura de sub-iframes (solo en modo embebido) -->
+        <script>
+          (function () {
+            const isEmbedded = document.documentElement.classList.contains('is-embedded');
+            if (!isEmbedded) return;
+            const iframes = Array.from(document.querySelectorAll('iframe'));
+
+            function injectChildStyles(doc) {
+              if (!doc || !doc.head || doc.getElementById('nexus-sync-style')) return;
+              const style = doc.createElement('style');
+              style.id = 'nexus-sync-style';
+              style.textContent = `
+                html, body {
+                  height: auto !important;
+                  min-height: 0 !important;
+                  overflow: hidden !important;
+                }
+                body { padding: 10px 14px !important; }
+                header, .header, .top-banner { padding: 10px 14px !important; margin-bottom: 10px !important; }
+              `;
+              doc.head.appendChild(style);
+            }
+
+            function syncIframeHeight(iframe) {
+              if (!iframe || iframe.offsetParent === null) return; // Ignora pestañas ocultas
+              try {
+                const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                if (!doc || !doc.body) return;
+
+                injectChildStyles(doc);
+
+                const nextHeight = Math.ceil(
+                  Math.max(
+                    doc.body.scrollHeight,
+                    doc.body.offsetHeight,
+                    doc.documentElement ? doc.documentElement.offsetHeight : 0
+                  )
+                ) + 6;
+
+                const currentHeight = parseInt(iframe.style.height, 10) || 0;
+                if (nextHeight > 100 && Math.abs(currentHeight - nextHeight) > 2) {
+                  iframe.style.height = nextHeight + 'px';
+                }
+              } catch (e) {
+                // Ignora errores si se cargase un recurso externo
+              }
+            }
+
+            function bindIframeObservers(iframe) {
+              iframe.setAttribute('scrolling', 'no');
+
+              const attachInternalObservers = () => {
+                syncIframeHeight(iframe);
+                try {
+                  const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                  if (!doc || !doc.body || iframe.dataset.observed === '1') return;
+                  iframe.dataset.observed = '1';
+
+                  if ('ResizeObserver' in window) {
+                    const ro = new ResizeObserver(() => syncIframeHeight(iframe));
+                    ro.observe(doc.body);
+                  }
+                  const mo = new MutationObserver(() => syncIframeHeight(iframe));
+                  mo.observe(doc.body, { childList: true, subtree: true, attributes: true });
+                } catch (e) {}
+              };
+
+              iframe.addEventListener('load', attachInternalObservers);
+
+              // Detecta cambio de pestaña o carga diferida (data-src -> src)
+              const visibilityObserver = new MutationObserver(() => {
+                requestAnimationFrame(() => syncIframeHeight(iframe));
+                setTimeout(() => syncIframeHeight(iframe), 120);
+              });
+              visibilityObserver.observe(iframe, {
+                attributes: true,
+                attributeFilter: ['style', 'class', 'hidden', 'src']
+              });
+              if (iframe.parentElement) {
+                visibilityObserver.observe(iframe.parentElement, {
+                  attributes: true,
+                  attributeFilter: ['style', 'class', 'hidden']
+                });
+              }
+
+              attachInternalObservers();
+            }
+
+            iframes.forEach(bindIframeObservers);
+
+            window.addEventListener('resize', () => iframes.forEach(syncIframeHeight));
+            document.addEventListener('click', () => {
+              setTimeout(() => iframes.forEach(syncIframeHeight), 60);
+            });
+          })();
         </script>
     </body>
 </html>

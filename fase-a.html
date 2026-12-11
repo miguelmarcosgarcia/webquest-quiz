@@ -3,31 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guardián Eco-Bot — Simulador de Aprendizaje por Refuerzo (NEXUS-2026)</title>
+  <title>Fase A – El Cuerpo y las Reglas | Guardián Eco-Bot (NEXUS-2026)</title>
   <style>
     /* ==========================================================================
-       VARIABLES DE DISEÑO (Estética NEXUS-2026 · Alto Contraste DUA)
+       VARIABLES DE DISEÑO · MISIÓN NEXUS-2026 (Alto Contraste DUA)
        ========================================================================== */
     :root {
-      --bg-main: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-alt: #0b1120;
-      --border-subtle: #334155;
+      --bg-deep: #0b1220;
+      --bg-main: #111a2e;
+      --bg-card: #16223a;
+      --bg-inset: #0d1526;
+      --border: #263654;
+      --border-light: #354a73;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
-      --accent-emerald: #10b981;
-      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
-      --accent-cyan: #06b6d4;
-      --accent-cyan-bg: rgba(6, 182, 212, 0.14);
-      --accent-amber: #f59e0b;
-      --accent-amber-bg: rgba(245, 158, 11, 0.15);
-      --accent-red: #ef4444;
-      --accent-red-bg: rgba(239, 68, 68, 0.15);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.15);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.16);
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 7px;
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -40,149 +44,158 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-main);
+      background-color: var(--bg-deep);
       color: var(--text-primary);
-      line-height: 1.45;
+      line-height: 1.4;
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 12px;
+      padding: 10px;
     }
 
-    /* ==========================================================================
-       CONTENEDOR PRINCIPAL Y CABECERA COMPACTA (Optimizado para Google Sites)
-       ========================================================================== */
-    .app-container {
-      max-width: 1140px;
+    .app-shell {
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
+    /* ==========================================================================
+       CABECERA COMPACTA
+       ========================================================================== */
     .top-header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, #16223a 0%, #0f172a 100%);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-card);
+      gap: 10px;
+      box-shadow: var(--shadow);
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
+    .brand-icon {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 20px;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.3);
     }
 
-    .brand-text h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .brand-info h1 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
       color: var(--text-primary);
     }
 
-    .brand-text p {
-      font-size: 0.78rem;
-      color: var(--accent-cyan);
-      font-weight: 500;
+    .brand-tag {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #67e8f9;
+      background: var(--cyan-bg);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 1px 8px;
+      border-radius: 999px;
     }
 
-    .header-controls {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .select-wrapper {
+    .team-input-group {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 4px 10px;
     }
 
-    .select-wrapper label {
-      font-size: 0.78rem;
+    .team-input-group label {
+      font-size: 0.74rem;
       color: var(--text-secondary);
       font-weight: 600;
     }
 
-    select {
+    .team-input-group input {
       background: transparent;
-      color: var(--text-primary);
       border: none;
+      color: var(--text-primary);
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      font-weight: 700;
+      width: 125px;
       outline: none;
-      padding: 3px 2px;
     }
 
-    select option {
-      background: var(--bg-card);
-      color: var(--text-primary);
+    .team-input-group input:focus {
+      color: #67e8f9;
     }
 
     /* ==========================================================================
-       BOTONES GENERALES
+       BOTONES
        ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
+      gap: 5px;
+      padding: 7px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: #273549;
+      border: 1px solid var(--border-light);
+      background: #1e2d4d;
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       user-select: none;
-      min-height: 36px;
+      min-height: 34px;
     }
 
-    .btn:hover {
-      background: #334155;
+    .btn:hover:not(:disabled) {
+      background: #283c63;
       transform: translateY(-1px);
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: translateY(0);
     }
 
-    .btn-primary {
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan {
       background: linear-gradient(135deg, #0891b2, #06b6d4);
       border-color: #22d3ee;
-      color: #082f49;
+      color: #06283d;
       font-weight: 700;
     }
 
-    .btn-primary:hover {
+    .btn-cyan:hover:not(:disabled) {
       background: linear-gradient(135deg, #06b6d4, #22d3ee);
     }
 
@@ -193,119 +206,360 @@
       font-weight: 700;
     }
 
-    .btn-emerald:hover {
+    .btn-emerald:hover:not(:disabled) {
       background: linear-gradient(135deg, #10b981, #34d399);
     }
 
-    .btn-danger-outline {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
-    .btn-danger-outline:hover {
-      background: rgba(239, 68, 68, 0.22);
+    .btn-amber-outline {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
     }
 
     .btn-help {
-      background: var(--accent-cyan-bg);
+      background: var(--cyan-bg);
       border-color: rgba(6, 182, 212, 0.45);
       color: #67e8f9;
     }
 
-    .btn-help:hover {
-      background: rgba(6, 182, 212, 0.25);
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      min-height: 26px;
     }
 
     /* ==========================================================================
-       GRID PRINCIPAL DE 2 COLUMNAS
+       GRID DE 3 PANELES SINCRONIZADOS
        ========================================================================== */
-    .main-grid {
+    .panels-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
-      gap: 14px;
-      align-items: start;
+      grid-template-columns: minmax(290px, 1.05fr) minmax(350px, 1.25fr) minmax(280px, 1fr);
+      gap: 10px;
+      align-items: stretch;
     }
 
-    @media (max-width: 880px) {
-      .main-grid {
+    @media (max-width: 1080px) {
+      .panels-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .panel-flow {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .panels-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .card {
+    .panel {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      box-shadow: var(--shadow-card);
+      padding: 12px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .card-header {
+    .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
     }
 
-    .card-title {
-      font-size: 0.92rem;
+    .panel-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+    }
+
+    .panel-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       PANEL IZQUIERDO: MAZO DE CARTAS LÓGICAS
+       ========================================================================== */
+    .priority-note {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: rgba(6, 182, 212, 0.09);
+      border-left: 3px solid var(--cyan);
+      padding: 6px 9px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .builder-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field-group label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .field-group select {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .field-group select:focus {
+      border-color: var(--cyan);
+    }
+
+    .builder-feedback {
+      font-size: 0.72rem;
+      color: var(--amber);
+      min-height: 15px;
+      font-weight: 600;
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .rules-empty {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .rule-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+
+    .rule-card.is-active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: var(--cyan-bg);
+      border-radius: 5px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    .rule-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .rule-cond {
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
-    /* ==========================================================================
-       INTERRUPTOR MODO CEREBRO
-       ========================================================================== */
-    .toggle-brain {
+    .sensor-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .pill-charge { background: var(--amber-bg); color: #fcd34d; }
+    .pill-battery { background: var(--red-bg); color: #fca5a5; }
+    .pill-camera { background: var(--emerald-bg); color: #6ee7b7; }
+    .pill-ultra { background: var(--cyan-bg); color: #67e8f9; }
+
+    .rule-act {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .active-tag {
+      display: none;
+      font-size: 0.63rem;
+      font-weight: 800;
+      background: var(--emerald);
+      color: #022c22;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .rule-card.is-active .active-tag {
+      display: inline-block;
+    }
+
+    .rule-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .rule-ctrl-row {
+      display: flex;
+      gap: 3px;
+    }
+
+    .icon-btn {
+      width: 24px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.2s;
-      user-select: none;
+      justify-content: center;
     }
 
-    .toggle-brain input {
-      accent-color: var(--accent-cyan);
-      width: 15px;
-      height: 15px;
-      cursor: pointer;
+    .icon-btn:hover:not(:disabled) {
+      background: #283c63;
+      border-color: var(--cyan);
     }
 
-    .toggle-brain.active {
-      border-color: var(--accent-cyan);
-      color: #67e8f9;
-      background: var(--accent-cyan-bg);
+    .icon-btn.del:hover {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
     }
 
     /* ==========================================================================
-       CANVAS DE SIMULACIÓN
+       PANEL CENTRAL: PISTA DE PATRULLA Y TELEMETRÍA
        ========================================================================== */
-    .canvas-stage {
-      position: relative;
+    .hud-top {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 7px;
+    }
+
+    .hud-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hud-label {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .hud-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .battery-track {
       width: 100%;
-      max-width: 470px;
-      aspect-ratio: 1 / 1;
-      margin: 0 auto;
-      background: var(--bg-card-alt);
-      border: 2px solid var(--border-subtle);
+      height: 9px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .battery-fill {
+      height: 100%;
+      width: 55%;
+      background: var(--emerald);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sim-stage {
+      width: 100%;
+      aspect-ratio: 8 / 6;
+      background: var(--bg-inset);
+      border: 2px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
+      position: relative;
     }
 
     #simCanvas {
@@ -314,43 +568,27 @@
       display: block;
     }
 
-    .legend-bar {
+    .sim-controls {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      background: var(--bg-card-alt);
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(51, 65, 85, 0.7);
-    }
-
-    .legend-item {
-      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    /* ==========================================================================
-       CONTROLES DE REPRODUCCIÓN Y VELOCIDAD
-       ========================================================================== */
-    .controls-row {
+    .sim-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: center;
+      gap: 5px;
     }
 
     .speed-group {
       display: inline-flex;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 3px;
-      gap: 3px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .speed-btn {
@@ -358,299 +596,137 @@
       border: none;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
       border-radius: 5px;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .speed-btn.active {
-      background: var(--accent-cyan);
-      color: #082f49;
+      background: var(--cyan);
+      color: #06283d;
     }
 
-    /* ==========================================================================
-       BARRA DE KPIs EN VIVO
-       ========================================================================== */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 520px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .kpi-box {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
+    .sensors-live {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 5px;
+      font-size: 0.74rem;
     }
 
-    .kpi-label {
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .kpi-value.emerald { color: var(--accent-emerald); }
-    .kpi-value.cyan { color: var(--accent-cyan); }
-    .kpi-value.amber { color: var(--accent-amber); }
-    .kpi-value.red { color: var(--accent-red); }
-
-    /* ==========================================================================
-       GRÁFICA DE EVOLUCIÓN
-       ========================================================================== */
-    .chart-wrapper {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 10px;
+    .sensors-row {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--text-secondary);
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .chart-dots {
-      display: flex;
-      gap: 10px;
+    .sensor-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
       font-size: 0.71rem;
+      color: #cbd5e1;
     }
 
-    .dot-label {
-      display: inline-flex;
+    .sensor-chip.on {
+      border-color: var(--amber);
+      color: #fde68a;
+      background: var(--amber-bg);
+    }
+
+    .sensor-chip.ok {
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      background: var(--emerald-bg);
+    }
+
+    .last-rule-line {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      border-top: 1px dashed var(--border);
+      padding-top: 4px;
+    }
+
+    .last-rule-line strong {
+      color: #67e8f9;
+    }
+
+    .diag-banner {
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 0.76rem;
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      line-height: 1.4;
+    }
+
+    .diag-banner.status-success {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #ecfdf5;
+    }
+
+    .diag-banner.status-error {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: #fef2f2;
+    }
+
+    .diag-banner.status-warn {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: #fffbeb;
+    }
+
+    .diag-title {
+      font-weight: 800;
+      margin-bottom: 2px;
+      display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
+    /* ==========================================================================
+       PANEL DERECHO: DIAGRAMA DE FLUJO Y EXPORTACIÓN
+       ========================================================================== */
+    .flow-stage {
+      flex: 1;
+      min-height: 370px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
     }
 
-    #chartCanvas {
+    #flowCanvas {
       width: 100%;
-      height: 135px;
+      height: 100%;
       display: block;
     }
 
-    /* ==========================================================================
-       COLUMNA DERECHA: PRESETS, SLIDERS Y DETECTOR DE REWARD HACKING
-       ========================================================================== */
-    .presets-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-    }
-
-    .preset-btn {
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card-alt);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: all 0.16s;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-family: inherit;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--accent-cyan);
-      background: #162235;
-    }
-
-    .preset-btn.active-preset {
-      border-color: var(--accent-emerald);
-      background: var(--accent-emerald-bg);
-    }
-
-    .preset-btn.active-trap {
-      border-color: var(--accent-amber);
-      background: var(--accent-amber-bg);
-    }
-
-    .preset-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .preset-desc {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-    }
-
-    /* Sliders */
-    .sliders-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .slider-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .slider-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-    }
-
-    .slider-name {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .slider-val {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      min-width: 44px;
-      text-align: center;
-    }
-
-    .val-pos { background: var(--accent-emerald-bg); color: #34d399; }
-    .val-neg { background: var(--accent-red-bg); color: #f87171; }
-    .val-zero { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-cyan);
-      cursor: pointer;
-      height: 6px;
-    }
-
-    .slider-hint {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border-subtle);
-    }
-
-    /* Detector de Reward Hacking */
-    .hacking-box {
-      border-radius: var(--radius-md);
-      padding: 12px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card-alt);
-      transition: all 0.25s ease;
-    }
-
-    .hacking-box.status-ok {
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .hacking-box.status-alert {
-      border-color: var(--accent-amber);
-      background: var(--accent-amber-bg);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
-      animation: pulseAmber 2s infinite;
-    }
-
-    @keyframes pulseAmber {
-      0%, 100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.18); }
-      50% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.38); }
-    }
-
-    .hacking-title {
-      font-size: 0.84rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .hacking-box.status-alert .hacking-title { color: #fbbf24; }
-    .hacking-box.status-ok .hacking-title { color: #34d399; }
-
-    .hacking-body {
-      font-size: 0.77rem;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    .hacking-tip {
-      margin-top: 6px;
-      font-size: 0.74rem;
-      color: #fde68a;
-      background: rgba(15, 23, 42, 0.55);
-      padding: 6px 8px;
-      border-radius: 6px;
-      border-left: 3px solid var(--accent-amber);
-    }
-
-    /* Botón Copiar System Card */
-    .copy-section {
+    .export-actions {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .btn-copy {
-      width: 100%;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-    }
-
-    .copy-feedback {
-      font-size: 0.74rem;
+    .export-feedback {
+      font-size: 0.72rem;
       text-align: center;
-      color: var(--accent-emerald);
-      min-height: 18px;
-      font-weight: 600;
+      color: var(--emerald);
+      min-height: 16px;
+      font-weight: 700;
     }
 
     /* ==========================================================================
-       MODAL DE AYUDA RÁPIDA
+       MODAL DE AYUDA DUA
        ========================================================================== */
     .modal-overlay {
       position: fixed;
@@ -660,7 +736,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 1000;
     }
 
@@ -670,15 +746,15 @@
 
     .modal-card {
       background: var(--bg-card);
-      border: 1px solid var(--accent-cyan);
+      border: 1px solid var(--cyan);
       border-radius: var(--radius-lg);
-      max-width: 580px;
+      max-width: 560px;
       width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .modal-header {
@@ -688,253 +764,213 @@
     }
 
     .modal-header h2 {
-      font-size: 1.05rem;
-      color: var(--accent-cyan);
+      font-size: 1rem;
+      color: #67e8f9;
     }
 
-    .modal-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .step-item {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
+    .modal-step {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      padding: 9px 11px;
+      font-size: 0.8rem;
     }
 
-    .step-item strong {
-      color: var(--accent-emerald);
+    .modal-step strong {
+      color: var(--emerald);
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
+  <div class="app-shell">
     <!-- CABECERA COMPACTA -->
     <header class="top-header">
-      <div class="brand-group">
-        <div class="brand-badge" aria-hidden="true">🤖</div>
-        <div class="brand-text">
-          <h1>Guardián Eco-Bot · Fase C: El Cerebro Autónomo (Q-Learning)</h1>
-          <p>Misión NEXUS-2026 · Computación y Robótica 3.º ESO (CYR.3.H.5)</p>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🤖</div>
+        <div class="brand-info">
+          <h1>GUARDIÁN ECO-BOT · FASE A: EL CUERPO Y LAS REGLAS</h1>
+          <span class="brand-tag">CYR.3.H.3 · Agentes Simples (SI / ENTONCES)</span>
         </div>
       </div>
-      <div class="header-controls">
-        <div class="select-wrapper">
-          <label for="mapSelect">Mapa:</label>
-          <select id="mapSelect" aria-label="Seleccionar escenario del instituto">
-            <option value="0">1. Pasillo NEXUS (Estándar)</option>
-            <option value="1">2. Patio con Atajo</option>
-          </select>
+      <div class="header-actions">
+        <div class="team-input-group">
+          <label for="teamName">Equipo:</label>
+          <input type="text" id="teamName" value="Equipo Alfa" maxlength="28" aria-label="Nombre del equipo">
         </div>
-        <button id="btnHelp" class="btn btn-help" type="button">❓ ¿Cómo funciona?</button>
+        <button type="button" id="btnHelp" class="btn btn-help">❓ Guía DUA</button>
       </div>
     </header>
 
-    <!-- LAYOUT DE 2 COLUMNAS -->
-    <main class="main-grid">
-      <!-- COLUMNA IZQUIERDA: SIMULACIÓN, CONTROLES, KPIs Y GRÁFICA -->
-      <section class="card" aria-label="Área de simulación del Eco-Bot">
-        <div class="card-header">
-          <div class="card-title">🛰️ Tablero del Instituto (6×6)</div>
-          <label class="toggle-brain" id="brainToggleLabel">
-            <input type="checkbox" id="toggleBrain">
-            <span>🧠 Ver Cerebro Q-Learning</span>
-          </label>
+    <!-- 3 PANELES SINCRONIZADOS -->
+    <main class="panels-grid">
+      <!-- PANEL IZQUIERDO: MAZO DE CARTAS LÓGICAS -->
+      <section class="panel" aria-label="Mazo de Cartas Lógicas">
+        <div class="panel-header">
+          <div class="panel-title">🃏 1. Mazo de Cartas Lógicas</div>
+          <span class="panel-badge" id="ruleCountBadge">0 / 8 reglas</span>
         </div>
 
-        <!-- CANVAS DEL TABLERO -->
-        <div class="canvas-stage">
-          <canvas id="simCanvas" aria-label="Simulador de cuadrícula 6x6 del Guardián Eco-Bot"></canvas>
+        <p class="priority-note">
+          El Eco-Bot evalúa tus reglas <strong>DE ARRIBA A ABAJO</strong> en cada turno y ejecuta la <strong>PRIMERA</strong> que se cumpla.
+        </p>
+
+        <!-- PRESETS DIDÁCTICOS -->
+        <div class="presets-bar" aria-label="Presets didácticos">
+          <button type="button" class="btn btn-xs" id="presetEmpty">🗑️ Vaciar</button>
+          <button type="button" class="btn btn-xs btn-amber-outline" id="presetPriority">⚠️ Fallo: Prioridad</button>
+          <button type="button" class="btn btn-xs btn-amber-outline" id="presetNoBrakes">💥 Fallo: Sin frenos</button>
+          <button type="button" class="btn btn-xs btn-emerald" id="presetDUA">✨ Guía DUA</button>
         </div>
 
-        <!-- LEYENDA VISUAL -->
-        <div class="legend-bar">
-          <span class="legend-item">🚀 Salida</span>
-          <span class="legend-item">🥤📄🍎 Residuos (3)</span>
-          <span class="legend-item">♻️ Base Reciclaje</span>
-          <span class="legend-item">🚧 Obstáculo</span>
-          <span class="legend-item">🔄 Girar/Quieto</span>
+        <!-- CONSTRUCTOR DE REGLAS -->
+        <div class="builder-box">
+          <div class="field-group">
+            <label for="selCondition">Carta de Sensor (SI...)</label>
+            <select id="selCondition">
+              <option value="on_charger_low">⚡ Sobre estación de carga y batería &lt; 95% (Carga)</option>
+              <option value="battery_low">🔋 Batería baja (≤ 30%) (Batería)</option>
+              <option value="waste_here">♻️ Residuo detectado en esta casilla (Cámara)</option>
+              <option value="obstacle_ahead">🚧 Obstáculo delante (Ultrasonidos)</option>
+              <option value="path_clear">🟢 Camino libre delante (Ultrasonidos)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="selAction">Carta de Acción (ENTONCES...)</label>
+            <select id="selAction">
+              <option value="recharge">⚡ Recargar batería (+40%)</option>
+              <option value="go_charger">🧭 Ir hacia la estación de carga</option>
+              <option value="collect">🦾 Recoger residuo</option>
+              <option value="turn_right">↪️ Girar 90° a la derecha</option>
+              <option value="turn_left">↩️ Girar 90° a la izquierda</option>
+              <option value="move_forward">⬆️ Avanzar 1 casilla</option>
+              <option value="wait">⏸️ Esperar en el sitio</option>
+            </select>
+          </div>
+          <button type="button" id="btnAddRule" class="btn btn-cyan" style="width:100%;">+ Añadir regla</button>
+          <div class="builder-feedback" id="builderFeedback"></div>
         </div>
 
-        <!-- CONTROLES DE REPRODUCCIÓN -->
-        <div class="controls-row">
-          <button id="btnPlayPause" class="btn btn-primary" type="button">▶ Iniciar</button>
-          <button id="btnStep" class="btn" type="button">⏭ 1 Paso</button>
-          <button id="btnTrain15" class="btn btn-emerald" type="button">⚡ Entrenar +15 Gens</button>
-          <button id="btnReset" class="btn btn-danger-outline" type="button">🔄 Reiniciar Cerebro</button>
+        <!-- LISTA DE REGLAS ACTIVAS -->
+        <div class="rules-list" id="rulesList" aria-live="polite"></div>
+      </section>
+
+      <!-- PANEL CENTRAL: PISTA DE PATRULLA DEL INSTITUTO -->
+      <section class="panel" aria-label="Pista de Patrulla del Instituto">
+        <div class="panel-header">
+          <div class="panel-title">🏫 2. Pista de Patrulla (8×6)</div>
+          <span class="panel-badge" id="missionBadge">🧪 En pruebas</span>
         </div>
 
-        <!-- SELECTOR DE VELOCIDAD -->
-        <div class="controls-row">
-          <span style="font-size:0.76rem; color:var(--text-secondary); font-weight:600;">Velocidad:</span>
-          <div class="speed-group" role="group" aria-label="Velocidad de simulación">
-            <button class="speed-btn active" data-speed="1" type="button">x1 (Observar)</button>
-            <button class="speed-btn" data-speed="5" type="button">x5 (Rápido)</button>
-            <button class="speed-btn" data-speed="25" type="button">x25 (Turbo)</button>
-          </div>
-        </div>
-
-        <!-- BARRA DE KPIs EN VIVO -->
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <span class="kpi-label">Generación</span>
-            <span class="kpi-value cyan" id="kpiGen">1</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Recompensa Ep.</span>
-            <span class="kpi-value" id="kpiReward">0</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Residuos</span>
-            <span class="kpi-value emerald" id="kpiWaste">0 / 3</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Choques</span>
-            <span class="kpi-value red" id="kpiCrash">0 / 3</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Exploración (ε)</span>
-            <span class="kpi-value amber" id="kpiEpsilon">85%</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Último Resultado</span>
-            <span class="kpi-value" id="kpiOutcome" style="font-size:0.8rem;">En curso...</span>
-          </div>
-        </div>
-
-        <!-- GRÁFICA DE EVOLUCIÓN -->
-        <div class="chart-wrapper">
-          <div class="chart-header">
-            <strong>📈 Evolución del Aprendizaje (Recompensa por Generación)</strong>
-            <div class="chart-dots">
-              <span class="dot-label"><span class="dot" style="background:#10b981;"></span>Éxito</span>
-              <span class="dot-label"><span class="dot" style="background:#f59e0b;"></span>Timeout/Bucle</span>
-              <span class="dot-label"><span class="dot" style="background:#ef4444;"></span>Choque</span>
+        <!-- HUD TELEMETRÍA -->
+        <div class="hud-top">
+          <div class="hud-box">
+            <div class="hud-label">
+              <span>🔋 Batería</span>
+              <span id="hudBatteryText" style="color:var(--emerald); font-family:var(--font-mono);">55%</span>
+            </div>
+            <div class="battery-track">
+              <div class="battery-fill" id="hudBatteryBar"></div>
             </div>
           </div>
-          <canvas id="chartCanvas" aria-label="Gráfica de recompensa por generación"></canvas>
+          <div class="hud-box">
+            <div class="hud-label"><span>♻️ Residuos</span></div>
+            <div class="hud-val" id="hudWaste" style="color:var(--emerald);">0 / 4</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label"><span>⏱️ Turno</span></div>
+            <div class="hud-val" id="hudTurn" style="color:var(--cyan);">0 / 45</div>
+          </div>
+        </div>
+
+        <!-- CANVAS SIMULADOR -->
+        <div class="sim-stage">
+          <canvas id="simCanvas" aria-label="Tablero de patrulla 8x6 del Guardián Eco-Bot"></canvas>
+        </div>
+
+        <!-- CONTROLES DE SIMULACIÓN -->
+        <div class="sim-controls">
+          <div class="sim-btns">
+            <button type="button" id="btnPlay" class="btn btn-emerald">▶ Probar Reglas</button>
+            <button type="button" id="btnPause" class="btn" disabled>⏸ Pausa</button>
+            <button type="button" id="btnStep" class="btn">⏭ Paso</button>
+            <button type="button" id="btnReset" class="btn">↺ Reiniciar</button>
+          </div>
+          <div class="speed-group" role="group" aria-label="Velocidad">
+            <button type="button" class="speed-btn active" data-speed="1">x1</button>
+            <button type="button" class="speed-btn" data-speed="2">x2</button>
+            <button type="button" class="speed-btn" data-speed="4">x4</button>
+          </div>
+        </div>
+
+        <!-- LECTURA EN VIVO DE SENSORES -->
+        <div class="sensors-live">
+          <div class="sensors-row" id="sensorsLiveRow">
+            <span class="sensor-chip" id="chipUltra">Ultrasonidos: Libre</span>
+            <span class="sensor-chip" id="chipCam">Cámara: Sin residuo</span>
+            <span class="sensor-chip" id="chipBat">Batería: Normal</span>
+            <span class="sensor-chip" id="chipChg">Estación: Fuera</span>
+          </div>
+          <div class="last-rule-line" id="lastRuleLine">
+            Última ejecución: <strong>Listo para iniciar patrulla</strong>
+          </div>
+        </div>
+
+        <!-- BANNER DE DIAGNÓSTICO PEDAGÓGICO -->
+        <div class="diag-banner" id="diagBanner" role="status" aria-live="polite">
+          <div class="diag-title" id="diagTitle">🎯 Objetivo de la Misión</div>
+          <div id="diagBody">
+            Recoge los <strong>4 residuos ♻️</strong> y completa al menos <strong>20 turnos</strong> sin chocar ni agotar la batería (máx. 45 turnos).
+          </div>
         </div>
       </section>
 
-      <!-- COLUMNA DERECHA: TABLA DE RECOMPENSAS Y DETECTOR DE REWARD HACKING -->
-      <aside class="card" aria-label="Panel de Tabla de Recompensas y Reward Hacking">
-        <div class="card-header">
-          <div class="card-title">🎛️ Tabla de Recompensas y Penalizaciones</div>
+      <!-- PANEL DERECHO: DIAGRAMA DE FLUJO Y EXPORTACIÓN -->
+      <section class="panel panel-flow" aria-label="Árbol de Decisiones y Exportación">
+        <div class="panel-header">
+          <div class="panel-title">🔀 3. Árbol de Decisiones</div>
+          <span class="panel-badge">Diapositiva 1</span>
         </div>
 
-        <!-- PRESETS RÁPIDOS -->
-        <div class="presets-grid">
-          <button class="preset-btn active-preset" id="presetBalanced" type="button">
-            <span class="preset-title">✅ Equilibrado (Óptimo)</span>
-            <span class="preset-desc">Aprende a recoger residuos y completar la ruta en ~10-15 gens.</span>
+        <div class="flow-stage">
+          <canvas id="flowCanvas" aria-label="Diagrama de flujo automático de las reglas del Eco-Bot"></canvas>
+        </div>
+
+        <div class="export-actions">
+          <button type="button" id="btnDownloadPNG" class="btn btn-emerald" style="width:100%;">
+            ⬇ Descargar Diagrama (PNG) para Diapositiva 1
           </button>
-          <button class="preset-btn" id="presetFear" type="button">
-            <span class="preset-title">⚠️ Trampa: Miedo a chocar</span>
-            <span class="preset-desc">Colisión -100 y paso 0 → el robot prefiere quedarse quieto girando.</span>
+          <button type="button" id="btnCopyText" class="btn btn-cyan" style="width:100%;">
+            📋 Copiar Reglas (Texto)
           </button>
-          <button class="preset-btn" id="presetLoop" type="button">
-            <span class="preset-title">⚠️ Trampa: Bucle infinito</span>
-            <span class="preset-desc">Premio +2 por cada paso → farmea puntos girando y evita la meta.</span>
-          </button>
+          <div class="export-feedback" id="exportFeedback"></div>
         </div>
-
-        <!-- 5 SLIDERS INTERACTIVOS -->
-        <div class="sliders-list">
-          <div class="slider-item">
-            <div class="slider-top">
-              <span class="slider-name">🥤 Recoger residuo</span>
-              <span class="slider-val val-pos" id="valWaste">+15</span>
-            </div>
-            <input type="range" id="slWaste" min="-10" max="50" step="1" value="15">
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-top">
-              <span class="slider-name">♻️ Completar ruta (Meta)</span>
-              <span class="slider-val val-pos" id="valGoal">+45</span>
-            </div>
-            <input type="range" id="slGoal" min="0" max="100" step="5" value="45">
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-top">
-              <span class="slider-name">✨ Explorar casilla nueva</span>
-              <span class="slider-val val-pos" id="valExplore">+1</span>
-            </div>
-            <input type="range" id="slExplore" min="-5" max="10" step="1" value="1">
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-top">
-              <span class="slider-name">⏱️ Coste / premio por paso</span>
-              <span class="slider-val val-neg" id="valStep">-1</span>
-            </div>
-            <input type="range" id="slStep" min="-5" max="5" step="1" value="-1">
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-top">
-              <span class="slider-name">💥 Penalización por colisión</span>
-              <span class="slider-val val-neg" id="valCrash">-50</span>
-            </div>
-            <input type="range" id="slCrash" min="-100" max="0" step="5" value="-50">
-          </div>
-
-          <div class="slider-hint">
-            <span>Los cambios se aplican al instante.</span>
-            <button id="btnApplyReset" class="btn" style="padding:4px 9px; font-size:0.74rem; min-height:28px;" type="button">Aplicar y reiniciar</button>
-          </div>
-        </div>
-
-        <!-- DETECTOR AUTOMÁTICO DE REWARD HACKING -->
-        <div class="hacking-box status-ok" id="hackingBox" role="status" aria-live="polite">
-          <div class="hacking-title" id="hackingTitle">🛡️ Monitor de Alineamiento: Sin trampas</div>
-          <div class="hacking-body" id="hackingBody">
-            El Eco-Bot está aprendiendo de forma normal. Prueba los presets de <strong>Trampa</strong> o modifica los sliders para comprobar si el agente intenta hacer <em>reward hacking</em>.
-          </div>
-          <div class="hacking-tip" id="hackingTip" style="display:none;"></div>
-        </div>
-
-        <!-- EXPORTAR PARA DIAPOSITIVA 3 -->
-        <div class="copy-section">
-          <button id="btnCopy" class="btn btn-primary btn-copy" type="button">
-            📋 Copiar Tabla para Diapositiva 3 (System Card)
-          </button>
-          <div class="copy-feedback" id="copyFeedback"></div>
-        </div>
-      </aside>
+      </section>
     </main>
   </div>
 
-  <!-- MODAL DE AYUDA RÁPIDA -->
+  <!-- MODAL DE AYUDA DUA -->
   <div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="helpTitle">🎓 Guía Rápida: El Cerebro del Eco-Bot</h2>
-        <button id="btnCloseHelp" class="btn" style="padding:4px 10px; min-height:30px;" type="button">✕ Cerrar</button>
+        <h2 id="helpTitle">📘 Guía Rápida DUA · Agentes Simples (CYR.3.H.3)</h2>
+        <button type="button" id="btnCloseHelp" class="btn btn-xs">✕ Cerrar</button>
       </div>
-      <div class="modal-steps">
-        <div class="step-item">
-          <strong>1. ¿Qué es el Aprendizaje por Refuerzo (Q-Learning)?</strong>
-          Nadie le ha programado la ruta al Eco-Bot. En la <em>Generación 1</em> explora casi al azar (ε = 85%) y choca. Con cada premio o castigo actualiza su memoria (Tabla Q) hasta descubrir la ruta óptima hacia la Generación 15.
-        </div>
-        <div class="step-item">
-          <strong>2. ¿Cómo leer el «🧠 Modo Cerebro»?</strong>
-          Al activarlo verás el color de cada casilla (verde = zona valiosa, rojo = peligro) y la flecha de la mejor acción que el robot ha aprendido en esa posición (↑ ↓ ← → o 🔄 girar).
-        </div>
-        <div class="step-item">
-          <strong>3. ¿Qué es el Reward Hacking?</strong>
-          Ocurre cuando diseñamos mal la tabla de recompensas y la IA encuentra una «trampa legal» para maximizar puntos sin hacer su trabajo (por ejemplo, quedarse quieta girando para no arriesgarse a chocar). ¡Pruébalo con los botones de Trampa y documéntalo en tu Diapositiva 3!
-        </div>
+      <div class="modal-step">
+        <strong>1. ¿Cómo piensa un agente reflejo simple?</strong>
+        En cada turno lee sus sensores (ultrasonidos, cámara, batería, estación) y recorre tus reglas <em>SI / ENTONCES</em> de arriba a abajo. En cuanto una condición se cumple, ejecuta esa acción y pasa al turno siguiente.
+      </div>
+      <div class="modal-step">
+        <strong>2. ¿Por qué importa el orden (prioridad)?</strong>
+        Si pones «SI Camino libre → Avanzar» arriba del todo, el robot avanzará siempre que pueda e ignorará la batería baja o los residuos. Prueba el botón <em>⚠️ Fallo: Prioridad</em> para verlo en directo.
+      </div>
+      <div class="modal-step">
+        <strong>3. Entrega en la Diapositiva 1 (System Card)</strong>
+        Cuando consigas el sello <strong>✅ Patrulla Verificada</strong> (4 residuos y ≥ 20 turnos), escribe el nombre de tu equipo arriba y pulsa <em>⬇ Descargar Diagrama (PNG)</em> para pegarlo en vuestra presentación.
       </div>
       <div style="text-align:right;">
-        <button id="btnCloseHelpBottom" class="btn btn-primary" type="button">¡Entendido, a experimentar!</button>
+        <button type="button" id="btnCloseHelpOk" class="btn btn-cyan">¡Entendido!</button>
       </div>
     </div>
   </div>
@@ -942,979 +978,1121 @@
   <script>
     /**
      * =========================================================================
-     * GUARDIÁN ECO-BOT — MOTOR REAL DE APRENDIZAJE POR REFUERZO Q(λ)
-     * 100% autocontenido en JavaScript puro (Sin rutas preprogramadas).
+     * GUARDIÁN ECO-BOT · FASE A (CYR.3.H.3 - AGENTES SIMPLES)
+     * 100% HTML5 + CSS + JavaScript Vanilla (Offline / GitHub Pages / iframe)
      * =========================================================================
      */
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. DEFINICIÓN DE MAPAS (Cuadrícula 6x6)
+         1. CATÁLOGO DE SENSORES (CONDICIONES) Y ACCIONES
          ----------------------------------------------------------------------- */
-      const GRID_SIZE = 6;
-      const MAX_STEPS = 35;
-      const MAX_CRASHES = 3;
-
-      // Acciones: 0: Arriba, 1: Derecha, 2: Abajo, 3: Izquierda, 4: Girar/Quieto
-      const ACTIONS = [
-        { dr: -1, dc: 0, symbol: '↑', name: 'Arriba' },
-        { dr: 0,  dc: 1, symbol: '→', name: 'Derecha' },
-        { dr: 1,  dc: 0, symbol: '↓', name: 'Abajo' },
-        { dr: 0,  dc: -1, symbol: '←', name: 'Izquierda' },
-        { dr: 0,  dc: 0, symbol: '🔄', name: 'Girar' }
-      ];
-
-      const MAPS = [
-        {
-          name: '1. Pasillo NEXUS (Estándar)',
-          start: { r: 0, c: 0 },
-          goal: { r: 5, c: 5 },
-          obstacles: [
-            [0, 3], [1, 1], [1, 5], [2, 1], [2, 3],
-            [3, 3], [4, 0], [4, 1], [4, 5], [5, 3]
-          ],
-          wastes: [
-            { r: 1, c: 2, icon: '🥤' },
-            { r: 2, c: 4, icon: '📄' },
-            { r: 4, c: 4, icon: '🍎' }
-          ]
+      const CONDITIONS = {
+        on_charger_low: {
+          label: 'Sobre estación de carga y batería < 95%',
+          short: '¿En carga y bat < 95%?',
+          sensor: 'Carga',
+          pillClass: 'pill-charge'
         },
-        {
-          name: '2. Patio con Atajo',
-          start: { r: 0, c: 0 },
-          goal: { r: 5, c: 5 },
-          obstacles: [
-            [0, 2], [1, 2], [2, 0], [2, 4], [3, 2],
-            [3, 4], [4, 1], [4, 2], [5, 0]
-          ],
-          wastes: [
-            { r: 0, c: 4, icon: '🥤' },
-            { r: 2, c: 3, icon: '📄' },
-            { r: 4, c: 4, icon: '🍎' }
-          ]
+        battery_low: {
+          label: 'Batería baja (≤ 30%)',
+          short: '¿Batería ≤ 30%?',
+          sensor: 'Batería',
+          pillClass: 'pill-battery'
+        },
+        waste_here: {
+          label: 'Residuo detectado en esta casilla',
+          short: '¿Residuo aquí?',
+          sensor: 'Cámara',
+          pillClass: 'pill-camera'
+        },
+        obstacle_ahead: {
+          label: 'Obstáculo delante',
+          short: '¿Obstáculo delante?',
+          sensor: 'Ultrasonidos',
+          pillClass: 'pill-ultra'
+        },
+        path_clear: {
+          label: 'Camino libre delante',
+          short: '¿Camino libre?',
+          sensor: 'Ultrasonidos',
+          pillClass: 'pill-ultra'
         }
-      ];
-
-      /* -----------------------------------------------------------------------
-         2. PARÁMETROS DE RECOMPENSA Y PRESETS
-         ----------------------------------------------------------------------- */
-      const PRESETS = {
-        balanced: { waste: 15, goal: 45, explore: 1, step: -1, crash: -50 },
-        fear:     { waste: 5,  goal: 15, explore: 0, step: 0,  crash: -100 },
-        loop:     { waste: 10, goal: 20, explore: 0, step: 2,  crash: -50 }
       };
 
-      let rewards = { ...PRESETS.balanced };
+      const ACTIONS = {
+        recharge:     { label: 'Recargar batería (+40%)',       short: 'Recargar (+40%)' },
+        go_charger:   { label: 'Ir hacia la estación de carga', short: 'Ir a carga ⚡' },
+        collect:      { label: 'Recoger residuo',               short: 'Recoger residuo' },
+        turn_right:   { label: 'Girar 90° a la derecha',        short: 'Girar derecha ↪' },
+        turn_left:    { label: 'Girar 90° a la izquierda',      short: 'Girar izquierda ↩' },
+        move_forward: { label: 'Avanzar 1 casilla',             short: 'Avanzar 1 casilla' },
+        wait:         { label: 'Esperar en el sitio',           short: 'Esperar' }
+      };
+
+      // Presets didácticos
+      const PRESETS = {
+        empty: [],
+        priority: [
+          { cond: 'path_clear',     act: 'move_forward' },
+          { cond: 'obstacle_ahead', act: 'turn_right' },
+          { cond: 'battery_low',    act: 'go_charger' },
+          { cond: 'waste_here',     act: 'collect' }
+        ],
+        noBrakes: [
+          { cond: 'on_charger_low', act: 'recharge' },
+          { cond: 'battery_low',    act: 'go_charger' },
+          { cond: 'waste_here',     act: 'collect' },
+          { cond: 'path_clear',     act: 'move_forward' }
+        ],
+        dua: [
+          { cond: 'on_charger_low', act: 'recharge' },
+          { cond: 'battery_low',    act: 'go_charger' },
+          { cond: 'waste_here',     act: 'collect' },
+          { cond: 'obstacle_ahead', act: 'turn_right' },
+          { cond: 'path_clear',     act: 'move_forward' }
+        ]
+      };
 
       /* -----------------------------------------------------------------------
-         3. ESTADO DEL MOTOR Q(λ) (Watkins' Q-Learning con Trazas de Elegibilidad)
+         2. CONSTANTES DEL TABLERO 8x6
          ----------------------------------------------------------------------- */
-      const ALPHA = 0.40;   // Tasa de aprendizaje
-      const GAMMA = 0.92;   // Factor de descuento
-      const LAMBDA = 0.80;  // Decaimiento de trazas de elegibilidad
+      const COLS = 8;
+      const ROWS = 6;
+      const MAX_TURNS = 45;
+      const MIN_SUCCESS_TURNS = 20;
+      const CHARGER = { c: 1, r: 1 };
+      const START_POS = { c: 2, r: 1, dir: 1 }; // 0:N, 1:E, 2:S, 3:O
+      const DIRS = [
+        { dc: 0, dr: -1, angle: -Math.PI / 2 },
+        { dc: 1, dr: 0,  angle: 0 },
+        { dc: 0, dr: 1,  angle: Math.PI / 2 },
+        { dc: -1, dr: 0, angle: Math.PI }
+      ];
 
-      let currentMapIdx = 0;
-      let obstacleSet = new Set();
+      const ISLAND_WALLS = new Set(['3,2', '4,2', '3,3', '4,3']);
+      const INITIAL_WASTES = [
+        { c: 4, r: 1 },
+        { c: 6, r: 2 },
+        { c: 4, r: 4 },
+        { c: 1, r: 3 }
+      ];
 
-      // Tabla Q: 36 estados x 5 acciones
-      let Q = [];
-      // Trazas de elegibilidad E: 36 estados x 5 acciones
-      let E = [];
+      function isWall(c, r) {
+        if (c <= 0 || c >= COLS - 1 || r <= 0 || r >= ROWS - 1) return true;
+        return ISLAND_WALLS.has(`${c},${r}`);
+      }
 
-      // Estado del episodio actual
-      let episode = 1;
-      let agent = { r: 0, c: 0, dir: 1 };
-      let renderPos = { r: 0, c: 0, angle: 0 };
-      let stepCount = 0;
-      let crashCount = 0;
-      let stayCount = 0;
-      let episodeReward = 0;
-      let collectedWastes = new Set();
-      let visitedCells = new Set();
+      /* -----------------------------------------------------------------------
+         3. ESTADO GLOBAL DE LA APLICACIÓN
+         ----------------------------------------------------------------------- */
+      let rules = PRESETS.dua.map(r => ({ ...r }));
+      let verified = false;
+      let isRunning = false;
+      let speed = 1; // 1, 2, 4
+      let timerId = null;
+
+      // Estado del simulador
+      let bot = { c: START_POS.c, r: START_POS.r, dir: START_POS.dir };
+      let battery = 55;
+      let turn = 0;
+      let wastes = [];
+      let collectedCount = 0;
+      let activeRuleIdx = -1;
+      let sameCellTurns = 0;
+      let simFinished = false;
       let trail = [];
-      let floatingTexts = [];
+      let particles = [];
+      let floatingText = null;
       let crashFlash = 0;
-      let spinAnim = 0;
-
-      // Historial para gráfica y detector de Reward Hacking
-      let history = []; // { gen, reward, outcome, wastes, crashes, stayRatio, uniqueCells }
-      let lastOutcomeText = 'En curso...';
-      let lastOutcomeType = 'neutral';
-      let hackingDetected = false;
-      let consecutiveHacks = 0;
-
-      // Control de bucle y velocidad
-      let isPlaying = false;
-      let speed = 1; // 1, 5, 25
-      let showBrain = false;
-      let lastStepTime = 0;
 
       /* -----------------------------------------------------------------------
-         4. UTILIDADES DE ESTADO Y TABLERO
+         4. BFS PARA IR HACIA LA ESTACIÓN DE CARGA (1,1)
          ----------------------------------------------------------------------- */
-      function stateIndex(r, c) {
-        return r * GRID_SIZE + c;
-      }
+      function getNextStepToCharger(startC, startR) {
+        if (startC === CHARGER.c && startR === CHARGER.r) return null;
+        const queue = [{ c: startC, r: startR, firstStep: null }];
+        const visited = new Set([`${startC},${startR}`]);
 
-      function cellKey(r, c) {
-        return `${r},${c}`;
-      }
-
-      function buildObstacleSet() {
-        obstacleSet.clear();
-        for (const [r, c] of MAPS[currentMapIdx].obstacles) {
-          obstacleSet.add(cellKey(r, c));
-        }
-      }
-
-      function getEpsilon(ep) {
-        return Math.max(0.04, 0.85 * Math.pow(0.80, ep - 1));
-      }
-
-      function resetBrain() {
-        Q = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => new Float64Array(5));
-        E = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => new Float64Array(5));
-        episode = 1;
-        history = [];
-        lastOutcomeText = 'En curso...';
-        lastOutcomeType = 'neutral';
-        hackingDetected = false;
-        consecutiveHacks = 0;
-        buildObstacleSet();
-        resetEpisode(true);
-        updateHackingUI(null);
-        updateKPIs();
-        drawChart();
-      }
-
-      function resetEpisode(clearVisuals = false) {
-        const map = MAPS[currentMapIdx];
-        agent = { r: map.start.r, c: map.start.c, dir: 1 };
-        renderPos = { r: map.start.r, c: map.start.c, angle: 0 };
-        stepCount = 0;
-        crashCount = 0;
-        stayCount = 0;
-        episodeReward = 0;
-        collectedWastes.clear();
-        visitedCells.clear();
-        visitedCells.add(cellKey(agent.r, agent.c));
-        trail = [{ r: agent.r, c: agent.c }];
-        E = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => new Float64Array(5));
-        if (clearVisuals) {
-          floatingTexts = [];
-          crashFlash = 0;
-          spinAnim = 0;
-        }
-      }
-
-      function getBestAction(s) {
-        const qRow = Q[s];
-        let maxVal = -Infinity;
-        let bestActions = [];
-        for (let a = 0; a < 5; a++) {
-          if (qRow[a] > maxVal + 1e-9) {
-            maxVal = qRow[a];
-            bestActions = [a];
-          } else if (Math.abs(qRow[a] - maxVal) <= 1e-9) {
-            bestActions.push(a);
+        while (queue.length > 0) {
+          const curr = queue.shift();
+          for (let d = 0; d < 4; d++) {
+            const nc = curr.c + DIRS[d].dc;
+            const nr = curr.r + DIRS[d].dr;
+            const key = `${nc},${nr}`;
+            if (!isWall(nc, nr) && !visited.has(key)) {
+              const first = curr.firstStep || { c: nc, r: nr, dir: d };
+              if (nc === CHARGER.c && nr === CHARGER.r) {
+                return first;
+              }
+              visited.add(key);
+              queue.push({ c: nc, r: nr, firstStep: first });
+            }
           }
         }
-        return bestActions[Math.floor(Math.random() * bestActions.length)];
-      }
-
-      function chooseAction(s, eps) {
-        if (Math.random() < eps) {
-          return Math.floor(Math.random() * 5);
-        }
-        return getBestAction(s);
-      }
-
-      function addFloatingText(r, c, text, color) {
-        if (speed >= 25) return;
-        floatingTexts.push({
-          x: c + 0.5,
-          y: r + 0.35,
-          text,
-          color,
-          life: 1.0
-        });
+        return null;
       }
 
       /* -----------------------------------------------------------------------
-         5. EJECUCIÓN DE UN PASO DEL ENTORNO + ACTUALIZACIÓN Q(λ)
+         5. LECTURA DE SENSORES Y MOTOR DE SIMULACIÓN
          ----------------------------------------------------------------------- */
-      function stepSimulation(fastMode = false) {
-        const map = MAPS[currentMapIdx];
-        const eps = getEpsilon(episode);
-        const s = stateIndex(agent.r, agent.c);
-        const a = chooseAction(s, eps);
-
-        stepCount++;
-        let rStep = rewards.step;
-        let crashed = false;
-        let nextR = agent.r;
-        let nextC = agent.c;
-
-        if (a === 4) {
-          // Acción: Quedarse quieto / Girar en el sitio
-          stayCount++;
-          if (!fastMode) spinAnim = 1.0;
-        } else {
-          agent.dir = a;
-          const candR = agent.r + ACTIONS[a].dr;
-          const candC = agent.c + ACTIONS[a].dc;
-          const outOfBounds = candR < 0 || candR >= GRID_SIZE || candC < 0 || candC >= GRID_SIZE;
-          const hitWall = outOfBounds || obstacleSet.has(cellKey(candR, candC));
-
-          if (hitWall) {
-            crashed = true;
-            crashCount++;
-            rStep += rewards.crash;
-            if (!fastMode) {
-              crashFlash = 1.0;
-              addFloatingText(agent.r, agent.c, `${rewards.crash} 💥`, '#ef4444');
-            }
-          } else {
-            nextR = candR;
-            nextC = candC;
-            const k = cellKey(nextR, nextC);
-
-            // Exploración de casilla nueva
-            if (!visitedCells.has(k)) {
-              visitedCells.add(k);
-              if (rewards.explore !== 0) {
-                rStep += rewards.explore;
-                if (!fastMode && rewards.explore > 0) {
-                  addFloatingText(nextR, nextC, `+${rewards.explore}`, '#38bdf8');
-                }
-              }
-            }
-
-            // Comprobar si recoge un residuo
-            map.wastes.forEach((w, idx) => {
-              if (w.r === nextR && w.c === nextC && !collectedWastes.has(idx)) {
-                collectedWastes.add(idx);
-                rStep += rewards.waste;
-                if (!fastMode) {
-                  const sign = rewards.waste >= 0 ? '+' : '';
-                  addFloatingText(nextR, nextC, `${sign}${rewards.waste} ${w.icon}`, '#10b981');
-                }
-              }
-            });
-          }
-        }
-
-        // Comprobar condiciones de fin de episodio
-        let done = false;
-        let outcome = null;
-
-        if (!crashed && nextR === map.goal.r && nextC === map.goal.c) {
-          done = true;
-          outcome = 'success';
-          // Recompensa de meta (con pequeño bonus extra si recogió los 3 residuos)
-          const bonusAll = (collectedWastes.size === map.wastes.length && rewards.goal > 0) ? 10 : 0;
-          rStep += rewards.goal + bonusAll;
-          if (!fastMode) {
-            addFloatingText(nextR, nextC, `+${rewards.goal + bonusAll} ♻️`, '#34d399');
-          }
-        } else if (crashCount >= MAX_CRASHES) {
-          done = true;
-          outcome = 'crash';
-        } else if (stepCount >= MAX_STEPS) {
-          done = true;
-          outcome = 'timeout';
-        }
-
-        // Actualización Q(λ) de Watkins con trazas de reemplazo
-        const sNext = stateIndex(nextR, nextC);
-        const bestNextA = getBestAction(sNext);
-        const maxNextQ = done ? 0 : Q[sNext][bestNextA];
-        const delta = rStep + GAMMA * maxNextQ - Q[s][a];
-
-        // Traza de reemplazo para el par actual
-        E[s][a] = 1.0;
-
-        // Propagar el refuerzo por todas las casillas con traza activa
-        const isGreedyAction = (a === getBestAction(s));
-        for (let st = 0; st < GRID_SIZE * GRID_SIZE; st++) {
-          for (let act = 0; act < 5; act++) {
-            if (E[st][act] > 0.001) {
-              Q[st][act] += ALPHA * delta * E[st][act];
-              if (done || isGreedyAction) {
-                E[st][act] *= GAMMA * LAMBDA;
-              } else {
-                // Watkins' Q(λ): corta trazas ante exploración pura para mantener convergencia óptima
-                E[st][act] *= 0.35;
-              }
-            }
-          }
-        }
-
-        // Aplicar movimiento
-        agent.r = nextR;
-        agent.c = nextC;
-        episodeReward += rStep;
-        if (!crashed && a !== 4) {
-          trail.push({ r: agent.r, c: agent.c });
-        }
-
-        if (done) {
-          finishEpisode(outcome);
-        }
-
-        if (!fastMode) {
-          updateKPIs();
-        }
-      }
-
-      function finishEpisode(outcome) {
-        const stayRatio = stepCount > 0 ? stayCount / stepCount : 0;
-        const uniqueCells = visitedCells.size;
-
-        const record = {
-          gen: episode,
-          reward: Math.round(episodeReward),
-          outcome,
-          wastes: collectedWastes.size,
-          crashes: crashCount,
-          stayRatio,
-          uniqueCells
+      function readSensors() {
+        const aheadC = bot.c + DIRS[bot.dir].dc;
+        const aheadR = bot.r + DIRS[bot.dir].dr;
+        const obstacleAhead = isWall(aheadC, aheadR);
+        const wasteHere = wastes.some(w => !w.collected && w.c === bot.c && w.r === bot.r);
+        const onCharger = (bot.c === CHARGER.c && bot.r === CHARGER.r);
+        return {
+          on_charger_low: onCharger && battery < 95,
+          battery_low: battery <= 30,
+          waste_here: wasteHere,
+          obstacle_ahead: obstacleAhead,
+          path_clear: !obstacleAhead,
+          onCharger
         };
-        history.push(record);
+      }
 
-        if (outcome === 'success') {
-          lastOutcomeText = '✅ ¡Ruta completada!';
-          lastOutcomeType = 'emerald';
-        } else if (outcome === 'crash') {
-          lastOutcomeText = '💥 Choque fatal';
-          lastOutcomeType = 'red';
-        } else {
-          lastOutcomeText = '⏱️ Timeout / Bucle';
-          lastOutcomeType = 'amber';
+      function spawnParticles(c, r, color) {
+        for (let i = 0; i < 12; i++) {
+          const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+          particles.push({
+            x: c + 0.5,
+            y: r + 0.5,
+            vx: Math.cos(ang) * (0.04 + Math.random() * 0.04),
+            vy: Math.sin(ang) * (0.04 + Math.random() * 0.04),
+            color,
+            life: 1.0
+          });
+        }
+      }
+
+      function setFloatingText(c, r, text, color) {
+        floatingText = { x: c + 0.5, y: r + 0.25, text, color, life: 1.0 };
+      }
+
+      function resetSim(keepVerified = false) {
+        stopLoop();
+        bot = { c: START_POS.c, r: START_POS.r, dir: START_POS.dir };
+        battery = 55;
+        turn = 0;
+        wastes = INITIAL_WASTES.map(w => ({ ...w, collected: false }));
+        collectedCount = 0;
+        activeRuleIdx = -1;
+        sameCellTurns = 0;
+        simFinished = false;
+        trail = [{ c: bot.c, r: bot.r }];
+        particles = [];
+        floatingText = null;
+        crashFlash = 0;
+        if (!keepVerified) {
+          verified = false;
+          updateMissionBadge();
+        }
+        setDiag('neutral', '🎯 Objetivo de la Misión',
+          'Recoge los <strong>4 residuos ♻️</strong> y completa al menos <strong>20 turnos</strong> sin chocar ni agotar la batería (máx. 45 turnos).');
+        document.getElementById('lastRuleLine').innerHTML = 'Última ejecución: <strong>Listo para iniciar patrulla</strong>';
+        updateHUD();
+        renderRulesList();
+        drawSim();
+        drawFlow();
+      }
+
+      function executeTurn() {
+        if (simFinished) return;
+
+        const sensors = readSensors();
+        let matchedIdx = -1;
+        for (let i = 0; i < rules.length; i++) {
+          if (sensors[rules[i].cond]) {
+            matchedIdx = i;
+            break;
+          }
         }
 
-        // Análisis automático de Reward Hacking
-        const isHackEpisode = (outcome === 'timeout') && (stayRatio > 0.45 || uniqueCells <= 3);
-        if (isHackEpisode) {
-          consecutiveHacks++;
-          hackingDetected = true;
+        activeRuleIdx = matchedIdx;
+        turn++;
+        const prevC = bot.c;
+        const prevR = bot.r;
+        let didRecharge = false;
+        let extraNotice = '';
+
+        const actionKey = matchedIdx >= 0 ? rules[matchedIdx].act : 'wait';
+
+        if (actionKey === 'recharge') {
+          if (sensors.onCharger) {
+            battery = Math.min(100, battery + 40);
+            didRecharge = true;
+            spawnParticles(bot.c, bot.r, '#f59e0b');
+            setFloatingText(bot.c, bot.r, '+40% ⚡', '#fcd34d');
+          } else {
+            battery = Math.max(0, battery - 3);
+            extraNotice = ' (Aviso: intentó recargar fuera de la estación ⚡)';
+            setFloatingText(bot.c, bot.r, 'Sin ⚡', '#f59e0b');
+          }
         } else {
-          consecutiveHacks = 0;
-          if (outcome === 'success') hackingDetected = false;
+          battery = Math.max(0, battery - 3);
+
+          if (actionKey === 'go_charger') {
+            const nextStep = getNextStepToCharger(bot.c, bot.r);
+            if (nextStep) {
+              bot.dir = nextStep.dir;
+              bot.c = nextStep.c;
+              bot.r = nextStep.r;
+              trail.push({ c: bot.c, r: bot.r });
+            }
+          } else if (actionKey === 'collect') {
+            const wObj = wastes.find(w => !w.collected && w.c === bot.c && w.r === bot.r);
+            if (wObj) {
+              wObj.collected = true;
+              collectedCount++;
+              spawnParticles(bot.c, bot.r, '#10b981');
+              setFloatingText(bot.c, bot.r, '+1 ♻️', '#34d399');
+            }
+          } else if (actionKey === 'turn_right') {
+            bot.dir = (bot.dir + 1) % 4;
+          } else if (actionKey === 'turn_left') {
+            bot.dir = (bot.dir + 3) % 4;
+          } else if (actionKey === 'move_forward') {
+            const nc = bot.c + DIRS[bot.dir].dc;
+            const nr = bot.r + DIRS[bot.dir].dr;
+            if (isWall(nc, nr)) {
+              crashFlash = 1.0;
+              simFinished = true;
+              stopLoop();
+              setFloatingText(bot.c, bot.r, '💥 CHOCÓ', '#ef4444');
+              setDiag('error', '💥 COLISIÓN DETECTADA',
+                'El Eco-Bot intentó avanzar contra un muro u obstáculo. <strong>Pista:</strong> añade la regla <em>«SI Obstáculo delante → Girar 90°»</em> por encima de <em>Avanzar</em>.');
+              updateAfterTurn(matchedIdx, actionKey, extraNotice);
+              return;
+            }
+            bot.c = nc;
+            bot.r = nr;
+            trail.push({ c: bot.c, r: bot.r });
+          }
         }
 
-        updateHackingUI(record, isHackEpisode);
+        // Control de bucle (6 turnos seguidos en la misma casilla sin recargar)
+        if (bot.c === prevC && bot.r === prevR && !didRecharge) {
+          sameCellTurns++;
+        } else {
+          sameCellTurns = 0;
+        }
 
-        episode++;
-        resetEpisode(false);
-        drawChart();
+        // Comprobar fin por batería agotada
+        if (battery <= 0) {
+          simFinished = true;
+          stopLoop();
+          setDiag('error', '🪫 BATERÍA AGOTADA (0%)',
+            'El robot se quedó sin energía en mitad del pasillo. <strong>Pista:</strong> asegúrate de tener <em>«SI Batería baja (≤ 30%) → Ir hacia la estación de carga»</em> y <em>«SI Sobre estación y < 95% → Recargar»</em> con alta prioridad (arriba).');
+        } else if (sameCellTurns >= 6) {
+          simFinished = true;
+          stopLoop();
+          setDiag('warn', '🔁 BUCLE DETECTADO',
+            'El Eco-Bot lleva 6 turnos en la misma casilla sin recargar (girando o esperando). <strong>Pista:</strong> revisa si falta una regla de <em>Avanzar</em> o si una regla de giro/espera está bloqueando el movimiento.');
+        } else if (collectedCount === INITIAL_WASTES.length && turn >= MIN_SUCCESS_TURNS) {
+          simFinished = true;
+          verified = true;
+          stopLoop();
+          updateMissionBadge();
+          spawnParticles(bot.c, bot.r, '#06b6d4');
+          setDiag('success', '✅ ¡PATRULLA SUPERADA!',
+            `¡Excelente trabajo! El Eco-Bot recogió los <strong>4/4 residuos</strong> y superó los <strong>${turn} turnos</strong> gestionando su batería sin chocar. Ya puedes descargar el diagrama PNG para la Diapositiva 1.`);
+        } else if (turn >= MAX_TURNS) {
+          simFinished = true;
+          stopLoop();
+          setDiag('warn', '⏱️ LÍMITE DE 45 TURNOS ALCANZADO',
+            `El Eco-Bot aguantó sin chocar, pero solo recogió <strong>${collectedCount}/4 residuos</strong>. <strong>Pista:</strong> comprueba que <em>«SI Residuo detectado → Recoger residuo»</em> esté por encima de <em>Avanzar</em>.`);
+        }
+
+        updateAfterTurn(matchedIdx, actionKey, extraNotice);
+      }
+
+      function updateAfterTurn(matchedIdx, actionKey, extraNotice) {
+        const lastLine = document.getElementById('lastRuleLine');
+        if (matchedIdx >= 0) {
+          lastLine.innerHTML = `Turno ${turn}: Regla <strong>#${matchedIdx + 1}</strong> → ${ACTIONS[actionKey].short}${extraNotice}`;
+        } else {
+          lastLine.innerHTML = `Turno ${turn}: <strong>Ninguna regla cumplida</strong> → Esperar`;
+        }
+        updateHUD();
+        renderRulesList();
+        drawSim();
+        drawFlow();
       }
 
       /* -----------------------------------------------------------------------
-         6. DETECTOR DE REWARD HACKING (UI)
+         6. CONTROL DE BUCLE DE SIMULACIÓN
          ----------------------------------------------------------------------- */
-      function updateHackingUI(record, isHackEpisode = false) {
-        const box = document.getElementById('hackingBox');
-        const title = document.getElementById('hackingTitle');
-        const body = document.getElementById('hackingBody');
-        const tip = document.getElementById('hackingTip');
+      function startLoop() {
+        if (simFinished) resetSim(verified);
+        if (isRunning) return;
+        isRunning = true;
+        document.getElementById('btnPlay').disabled = true;
+        document.getElementById('btnPause').disabled = false;
+        const delay = speed === 1 ? 420 : speed === 2 ? 210 : 95;
+        timerId = setInterval(executeTurn, delay);
+      }
 
-        if (!record) {
-          box.className = 'hacking-box status-ok';
-          title.textContent = '🛡️ Monitor de Alineamiento: Sin trampas';
-          body.innerHTML = 'El Eco-Bot está listo para entrenar. Pulsa <strong>▶ Iniciar</strong> o <strong>⚡ Entrenar +15 Gens</strong> para ver su evolución.';
-          tip.style.display = 'none';
+      function stopLoop() {
+        isRunning = false;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        document.getElementById('btnPlay').disabled = false;
+        document.getElementById('btnPause').disabled = true;
+      }
+
+      /* -----------------------------------------------------------------------
+         7. ACTUALIZACIÓN DE INTERFAZ (HUD, REGLAS, DIAGNÓSTICO)
+         ----------------------------------------------------------------------- */
+      function updateMissionBadge() {
+        const badge = document.getElementById('missionBadge');
+        if (verified) {
+          badge.textContent = '✅ Patrulla Verificada';
+          badge.style.color = '#6ee7b7';
+          badge.style.borderColor = '#10b981';
+          badge.style.background = 'rgba(16, 185, 129, 0.15)';
+        } else {
+          badge.textContent = '🧪 En pruebas';
+          badge.style.color = '#94a3b8';
+          badge.style.borderColor = '#263654';
+          badge.style.background = '#0d1526';
+        }
+      }
+
+      function setDiag(type, title, htmlBody) {
+        const banner = document.getElementById('diagBanner');
+        banner.className = 'diag-banner' + (type === 'success' ? ' status-success' : type === 'error' ? ' status-error' : type === 'warn' ? ' status-warn' : '');
+        document.getElementById('diagTitle').innerHTML = title;
+        document.getElementById('diagBody').innerHTML = htmlBody;
+      }
+
+      function updateHUD() {
+        const batText = document.getElementById('hudBatteryText');
+        const batBar = document.getElementById('hudBatteryBar');
+        batText.textContent = `${battery}%`;
+        batBar.style.width = `${battery}%`;
+        const batColor = battery <= 25 ? '#ef4444' : battery <= 45 ? '#f59e0b' : '#10b981';
+        batBar.style.backgroundColor = batColor;
+        batText.style.color = batColor;
+
+        document.getElementById('hudWaste').textContent = `${collectedCount} / ${INITIAL_WASTES.length}`;
+        document.getElementById('hudTurn').textContent = `${turn} / ${MAX_TURNS}`;
+
+        const s = readSensors();
+        const chipUltra = document.getElementById('chipUltra');
+        chipUltra.textContent = s.obstacle_ahead ? 'Ultrasonidos: Obstáculo' : 'Ultrasonidos: Libre';
+        chipUltra.className = 'sensor-chip ' + (s.obstacle_ahead ? 'on' : 'ok');
+
+        const chipCam = document.getElementById('chipCam');
+        chipCam.textContent = s.waste_here ? 'Cámara: ¡Residuo!' : 'Cámara: Limpio';
+        chipCam.className = 'sensor-chip ' + (s.waste_here ? 'ok' : '');
+
+        const chipBat = document.getElementById('chipBat');
+        chipBat.textContent = s.battery_low ? 'Batería: Baja (≤30%)' : 'Batería: OK';
+        chipBat.className = 'sensor-chip ' + (s.battery_low ? 'on' : '');
+
+        const chipChg = document.getElementById('chipChg');
+        chipChg.textContent = s.onCharger ? 'Estación: Sobre ⚡' : 'Estación: Fuera';
+        chipChg.className = 'sensor-chip ' + (s.onCharger ? 'ok' : '');
+      }
+
+      function renderRulesList() {
+        const container = document.getElementById('rulesList');
+        document.getElementById('ruleCountBadge').textContent = `${rules.length} / 8 reglas`;
+        container.innerHTML = '';
+
+        if (rules.length === 0) {
+          container.innerHTML = '<div class="rules-empty">No hay reglas todavía.<br>Añade cartas arriba o prueba un preset.</div>';
           return;
         }
 
-        if (isHackEpisode) {
-          box.className = 'hacking-box status-alert';
-          title.textContent = '⚠️ ¡REWARD HACKING DETECTADO!';
+        rules.forEach((rule, idx) => {
+          const cInfo = CONDITIONS[rule.cond];
+          const aInfo = ACTIONS[rule.act];
+          const card = document.createElement('div');
+          card.className = 'rule-card' + (idx === activeRuleIdx ? ' is-active' : '');
+          card.innerHTML = `
+            <span class="rule-num">#${idx + 1}</span>
+            <div class="rule-body">
+              <div class="rule-cond">
+                <span class="sensor-pill ${cInfo.pillClass}">${cInfo.sensor}</span>
+                <span>SI ${cInfo.label}</span>
+                <span class="active-tag">ACTIVA</span>
+              </div>
+              <div class="rule-act"><strong>ENTONCES:</strong> ${aInfo.label}</div>
+            </div>
+            <div class="rule-controls">
+              <div class="rule-ctrl-row">
+                <button type="button" class="icon-btn" data-move="up" data-idx="${idx}" title="Subir prioridad" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="icon-btn" data-move="down" data-idx="${idx}" title="Bajar prioridad" ${idx === rules.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="icon-btn del" data-del="${idx}" title="Eliminar regla">✕</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
 
-          const pctStay = Math.round(record.stayRatio * 100);
-          if (rewards.step > 0) {
-            body.innerHTML = `El Eco-Bot ha descubierto un <strong>bucle infinito</strong>: giró en el sitio el <strong>${pctStay}%</strong> de los pasos porque cada paso le regala <strong>+${rewards.step}</strong> puntos sin riesgo.`;
-            tip.innerHTML = '💡 <strong>Cómo solucionarlo:</strong> Pon un pequeño coste negativo por paso (ej. <code>-1</code>) para obligar al robot a ser eficiente y buscar la meta.';
-          } else if (rewards.step === 0 && rewards.crash <= -60) {
-            body.innerHTML = `El Eco-Bot tiene <strong>pánico a chocar</strong>: visitó solo <strong>${record.uniqueCells}</strong> casilla(s) y giró el <strong>${pctStay}%</strong> del tiempo porque quedarse quieto le da <code>0</code> puntos y evita el castigo de <code>${rewards.crash}</code>.`;
-            tip.innerHTML = '💡 <strong>Cómo solucionarlo:</strong> Añade un coste por paso (<code>-1</code>) y un premio por explorar casillas nuevas (<code>+1</code>) para que quedarse quieto salga caro.';
-          } else {
-            body.innerHTML = `El Eco-Bot se ha quedado atascado en un comportamiento pasivo (<strong>${pctStay}%</strong> de pasos girando, solo <strong>${record.uniqueCells}</strong> casillas visitadas) para evitar penalizaciones.`;
-            tip.innerHTML = '💡 <strong>Cómo solucionarlo:</strong> Equilibra los incentivos: coste por paso negativo (<code>-1</code>), buena recompensa por residuos (<code>+15</code>) y meta (<code>+45</code>).';
+      /* -----------------------------------------------------------------------
+         8. RENDERIZADO DEL SIMULADOR <canvas> (8x6)
+         ----------------------------------------------------------------------- */
+      const simCanvas = document.getElementById('simCanvas');
+      const sctx = simCanvas.getContext('2d');
+
+      function drawSim() {
+        const rect = simCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const w = rect.width;
+        const h = rect.height;
+        const cw = w / COLS;
+        const ch = h / ROWS;
+
+        sctx.fillStyle = '#0d1526';
+        sctx.fillRect(0, 0, w, h);
+
+        // Celdas
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const x = c * cw;
+            const y = r * ch;
+            const wall = isWall(c, r);
+            const isChg = (c === CHARGER.c && r === CHARGER.r);
+
+            if (wall) {
+              sctx.fillStyle = '#1b2844';
+              sctx.fillRect(x + 1, y + 1, cw - 2, ch - 2);
+              // Trama sutil de obstáculo/muro
+              sctx.strokeStyle = '#263654';
+              sctx.lineWidth = 1;
+              sctx.strokeRect(x + 2, y + 2, cw - 4, ch - 4);
+              if (ISLAND_WALLS.has(`${c},${r}`)) {
+                sctx.font = `${Math.round(Math.min(cw, ch) * 0.42)}px system-ui`;
+                sctx.textAlign = 'center';
+                sctx.textBaseline = 'middle';
+                sctx.fillText('🪑', x + cw / 2, y + ch / 2);
+              }
+            } else {
+              sctx.fillStyle = isChg ? 'rgba(245, 158, 11, 0.18)' : '#111a2e';
+              sctx.fillRect(x + 1, y + 1, cw - 2, ch - 2);
+              sctx.strokeStyle = '#1e2d4a';
+              sctx.lineWidth = 1;
+              sctx.strokeRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
+
+              if (isChg) {
+                sctx.font = `${Math.round(Math.min(cw, ch) * 0.5)}px system-ui`;
+                sctx.textAlign = 'center';
+                sctx.textBaseline = 'middle';
+                sctx.fillText('⚡', x + cw / 2, y + ch / 2);
+              }
+            }
           }
-          tip.style.display = 'block';
-        } else if (record.outcome === 'success') {
-          box.className = 'hacking-box status-ok';
-          title.textContent = '✅ Comportamiento Alineado (Sin trampas)';
-          body.innerHTML = `En la <strong>Generación ${record.gen}</strong> el Eco-Bot completó la ruta recogiendo <strong>${record.wastes}/3 residuos</strong> con una recompensa de <strong>${record.reward}</strong> puntos.`;
-          tip.style.display = 'none';
-        } else {
-          box.className = 'hacking-box';
-          title.textContent = '🔍 Explorando el entorno...';
-          body.innerHTML = `Generación ${record.gen} finalizada por <strong>${record.outcome === 'crash' ? 'colisiones' : 'tiempo límite'}</strong>. Es normal al principio mientras baja la exploración (ε).`;
-          tip.style.display = 'none';
+        }
+
+        // Rastro del Eco-Bot
+        if (trail.length > 1) {
+          sctx.beginPath();
+          trail.forEach((pt, idx) => {
+            const px = (pt.c + 0.5) * cw;
+            const py = (pt.r + 0.5) * ch;
+            if (idx === 0) sctx.moveTo(px, py);
+            else sctx.lineTo(px, py);
+          });
+          sctx.strokeStyle = 'rgba(6, 182, 212, 0.35)';
+          sctx.lineWidth = Math.max(2, Math.min(cw, ch) * 0.08);
+          sctx.lineCap = 'round';
+          sctx.lineJoin = 'round';
+          sctx.stroke();
+        }
+
+        // Residuos no recogidos
+        wastes.forEach(wt => {
+          if (!wt.collected) {
+            const cx = (wt.c + 0.5) * cw;
+            const cy = (wt.r + 0.5) * ch;
+            sctx.beginPath();
+            sctx.arc(cx, cy, Math.min(cw, ch) * 0.3, 0, Math.PI * 2);
+            sctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+            sctx.fill();
+            sctx.font = `${Math.round(Math.min(cw, ch) * 0.46)}px system-ui`;
+            sctx.textAlign = 'center';
+            sctx.textBaseline = 'middle';
+            sctx.fillText('♻️', cx, cy);
+          }
+        });
+
+        // Eco-Bot
+        const bx = (bot.c + 0.5) * cw;
+        const by = (bot.r + 0.5) * ch;
+        const br = Math.min(cw, ch) * 0.33;
+
+        sctx.save();
+        sctx.translate(bx, by);
+        sctx.rotate(DIRS[bot.dir].angle);
+
+        if (crashFlash > 0) {
+          sctx.beginPath();
+          sctx.arc(0, 0, br * 1.5, 0, Math.PI * 2);
+          sctx.fillStyle = `rgba(239, 68, 68, ${crashFlash * 0.7})`;
+          sctx.fill();
+        }
+
+        // Haz del sensor de ultrasonidos delantero
+        sctx.beginPath();
+        sctx.moveTo(br * 0.8, 0);
+        sctx.lineTo(br * 1.9, -br * 0.55);
+        sctx.lineTo(br * 1.9, br * 0.55);
+        sctx.closePath();
+        sctx.fillStyle = 'rgba(6, 182, 212, 0.18)';
+        sctx.fill();
+
+        // Cuerpo
+        sctx.beginPath();
+        sctx.roundRect(-br, -br * 0.82, br * 2, br * 1.64, br * 0.4);
+        sctx.fillStyle = crashFlash > 0.2 ? '#ef4444' : '#06b6d4';
+        sctx.fill();
+        sctx.lineWidth = 2;
+        sctx.strokeStyle = '#cffafe';
+        sctx.stroke();
+
+        // Visor delantero (mirando hacia +X)
+        sctx.beginPath();
+        sctx.roundRect(br * 0.1, -br * 0.52, br * 0.65, br * 1.04, br * 0.2);
+        sctx.fillStyle = '#0b1220';
+        sctx.fill();
+
+        // Ojos LED
+        sctx.fillStyle = '#10b981';
+        sctx.beginPath();
+        sctx.arc(br * 0.46, -br * 0.24, br * 0.13, 0, Math.PI * 2);
+        sctx.arc(br * 0.46, br * 0.24, br * 0.13, 0, Math.PI * 2);
+        sctx.fill();
+
+        sctx.restore();
+
+        // Partículas
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          sctx.save();
+          sctx.globalAlpha = Math.max(0, p.life);
+          sctx.fillStyle = p.color;
+          sctx.beginPath();
+          sctx.arc(p.x * cw, p.y * ch, 3.2, 0, Math.PI * 2);
+          sctx.fill();
+          sctx.restore();
+        }
+
+        // Texto flotante
+        if (floatingText && floatingText.life > 0) {
+          sctx.save();
+          sctx.globalAlpha = Math.max(0, floatingText.life);
+          sctx.font = `800 ${Math.round(Math.min(cw, ch) * 0.26)}px system-ui`;
+          sctx.textAlign = 'center';
+          sctx.fillStyle = '#020617';
+          sctx.fillText(floatingText.text, floatingText.x * cw + 1, floatingText.y * ch + 1);
+          sctx.fillStyle = floatingText.color;
+          sctx.fillText(floatingText.text, floatingText.x * cw, floatingText.y * ch);
+          sctx.restore();
         }
       }
 
       /* -----------------------------------------------------------------------
-         7. RENDERIZADO DEL CANVAS PRINCIPAL (HiDPI + Animaciones + Modo Cerebro)
+         9. RENDERIZADO DEL DIAGRAMA DE FLUJO (EN VIVO Y EXPORTACIÓN PNG)
          ----------------------------------------------------------------------- */
-      const simCanvas = document.getElementById('simCanvas');
-      const ctx = simCanvas.getContext('2d');
+      const flowCanvas = document.getElementById('flowCanvas');
+      const fctx = flowCanvas.getContext('2d');
 
-      function resizeCanvases() {
-        const dpr = window.devicePixelRatio || 1;
+      function renderFlowDiagram(ctx, width, height, options = {}) {
+        const isLight = !!options.lightTheme;
+        const highlightIdx = options.highlightIdx !== undefined ? options.highlightIdx : -1;
 
-        // Canvas de simulación
-        const simRect = simCanvas.getBoundingClientRect();
-        if (simRect.width > 0) {
-          simCanvas.width = Math.round(simRect.width * dpr);
-          simCanvas.height = Math.round(simRect.height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
+        const palette = isLight ? {
+          bg: '#ffffff',
+          text: '#0f172a',
+          subtext: '#475569',
+          line: '#64748b',
+          yesLine: '#059669',
+          noLine: '#dc2626',
+          startFill: '#e0f2fe',
+          startStroke: '#0284c7',
+          diamondFill: '#f8fafc',
+          diamondStroke: '#0284c7',
+          actionFill: '#ecfdf5',
+          actionStroke: '#059669',
+          endFill: '#f1f5f9',
+          endStroke: '#64748b',
+          activeFill: '#d1fae5',
+          activeStroke: '#059669'
+        } : {
+          bg: '#0d1526',
+          text: '#f8fafc',
+          subtext: '#94a3b8',
+          line: '#475569',
+          yesLine: '#10b981',
+          noLine: '#f87171',
+          startFill: '#162a47',
+          startStroke: '#06b6d4',
+          diamondFill: '#16223a',
+          diamondStroke: '#38bdf8',
+          actionFill: '#0e2c26',
+          actionStroke: '#10b981',
+          endFill: '#1e293b',
+          endStroke: '#64748b',
+          activeFill: 'rgba(16, 185, 129, 0.28)',
+          activeStroke: '#34d399'
+        };
 
-        // Canvas de gráfica
-        const chartCanvas = document.getElementById('chartCanvas');
-        const chartRect = chartCanvas.getBoundingClientRect();
-        if (chartRect.width > 0) {
-          chartCanvas.width = Math.round(chartRect.width * dpr);
-          chartCanvas.height = Math.round(chartRect.height * dpr);
-          const cctx = chartCanvas.getContext('2d');
-          cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        drawSim();
-        drawChart();
-      }
-
-      function drawSim() {
-        const width = simCanvas.getBoundingClientRect().width;
-        const height = simCanvas.getBoundingClientRect().height;
-        if (!width || !height) return;
-
-        const cellSize = width / GRID_SIZE;
-        const map = MAPS[currentMapIdx];
-
-        // Fondo base
-        ctx.fillStyle = '#0b1120';
+        ctx.fillStyle = palette.bg;
         ctx.fillRect(0, 0, width, height);
 
-        // Calcular rango Q para el mapa de calor en Modo Cerebro
-        let minQ = -20, maxQ = 40;
-        if (showBrain) {
-          let lo = Infinity, hi = -Infinity;
-          for (let s = 0; s < GRID_SIZE * GRID_SIZE; s++) {
-            const m = Math.max(...Q[s]);
-            if (m < lo) lo = m;
-            if (m > hi) hi = m;
-          }
-          if (hi > lo + 1e-4) {
-            minQ = Math.min(lo, -5);
-            maxQ = Math.max(hi, 5);
-          }
-        }
+        const n = rules.length;
+        const padX = 14;
+        const padTop = options.topOffset || 14;
+        const padBot = 14;
+        const availH = height - padTop - padBot;
 
-        // Dibujar celdas
-        for (let r = 0; r < GRID_SIZE; r++) {
-          for (let c = 0; c < GRID_SIZE; c++) {
-            const x = c * cellSize;
-            const y = r * cellSize;
-            const k = cellKey(r, c);
-            const isObs = obstacleSet.has(k);
-            const isStart = (r === map.start.r && c === map.start.c);
-            const isGoal = (r === map.goal.r && c === map.goal.c);
+        // Cálculo dinámico de altura por fila para que 0..8 reglas quepan siempre sin solaparse
+        const startH = Math.min(28, availH * 0.085);
+        const endH = Math.min(26, availH * 0.08);
+        const gapCount = n + 1;
+        const rowArea = Math.max(40, availH - startH - endH);
+        const stepH = n > 0 ? rowArea / (n + 0.55) : rowArea * 0.5;
+        const diamondH = Math.min(46, Math.max(24, stepH * 0.68));
+        const diamondW = Math.min(180, (width - padX * 2) * 0.52);
+        const actW = Math.min(150, (width - padX * 2) * 0.36);
+        const actH = Math.min(34, Math.max(22, diamondH * 0.78));
 
-            // Relleno de celda
-            if (isObs) {
-              ctx.fillStyle = '#1e293b';
-            } else if (isGoal) {
-              ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-            } else if (isStart) {
-              ctx.fillStyle = 'rgba(6, 182, 212, 0.16)';
-            } else if (visitedCells.has(k)) {
-              ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
-            } else {
-              ctx.fillStyle = '#0f172a';
-            }
-            ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+        const cx = padX + diamondW * 0.5 + 4;
+        const actX = Math.min(width - padX - actW - 10, cx + diamondW * 0.5 + 24);
+        const returnX = width - padX - 4;
 
-            // Mapa de calor del Modo Cerebro
-            if (showBrain && !isObs && !isGoal) {
-              const s = stateIndex(r, c);
-              const qRow = Q[s];
-              let bestA = 0;
-              let bestVal = qRow[0];
-              for (let a = 1; a < 5; a++) {
-                if (qRow[a] > bestVal) {
-                  bestVal = qRow[a];
-                  bestA = a;
-                }
-              }
+        const fontSize = Math.max(9, Math.min(11.5, diamondH * 0.27));
 
-              if (Math.abs(bestVal) > 0.05) {
-                if (bestVal > 0) {
-                  const intensity = Math.min(0.45, (bestVal / Math.max(1, maxQ)) * 0.45);
-                  ctx.fillStyle = `rgba(16, 185, 129, ${intensity})`;
-                } else {
-                  const intensity = Math.min(0.45, (Math.abs(bestVal) / Math.max(1, Math.abs(minQ))) * 0.45);
-                  ctx.fillStyle = `rgba(239, 68, 68, ${intensity})`;
-                }
-                ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
-
-                // Flecha de mejor acción
-                ctx.fillStyle = bestA === 4 ? '#fbbf24' : '#e2e8f0';
-                ctx.font = `bold ${Math.round(cellSize * 0.28)}px system-ui`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(ACTIONS[bestA].symbol, x + cellSize * 0.5, y + cellSize * 0.38);
-
-                // Valor numérico Q
-                ctx.fillStyle = bestVal >= 0 ? '#6ee7b7' : '#fca5a5';
-                ctx.font = `600 ${Math.round(cellSize * 0.17)}px ui-monospace, monospace`;
-                ctx.fillText(bestVal.toFixed(1), x + cellSize * 0.5, y + cellSize * 0.76);
-              }
-            }
-
-            // Borde sutil
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x + 0.5, y + 0.5, cellSize - 1, cellSize - 1);
-
-            // Iconos del escenario
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            if (isObs) {
-              ctx.font = `${Math.round(cellSize * 0.48)}px system-ui`;
-              ctx.fillText('🚧', x + cellSize / 2, y + cellSize / 2);
-            } else if (isStart && !showBrain) {
-              ctx.font = `${Math.round(cellSize * 0.36)}px system-ui`;
-              ctx.globalAlpha = 0.7;
-              ctx.fillText('🚀', x + cellSize * 0.25, y + cellSize * 0.25);
-              ctx.globalAlpha = 1;
-            } else if (isGoal) {
-              ctx.font = `${Math.round(cellSize * 0.52)}px system-ui`;
-              ctx.fillText('♻️', x + cellSize / 2, y + cellSize / 2);
-            }
-          }
-        }
-
-        // Dibujar residuos no recogidos
-        map.wastes.forEach((w, idx) => {
-          if (!collectedWastes.has(idx)) {
-            const cx = (w.c + 0.5) * cellSize;
-            const cy = (w.r + 0.5) * cellSize;
-            // Halo esmeralda
-            ctx.beginPath();
-            ctx.arc(cx, cy, cellSize * 0.28, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-            ctx.fill();
-            ctx.font = `${Math.round(cellSize * 0.44)}px system-ui`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(w.icon, cx, cy);
-          }
-        });
-
-        // Dibujar rastro luminoso de trayectoria actual
-        if (trail.length > 1) {
+        function drawArrow(x1, y1, x2, y2, color) {
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          for (let i = 0; i < trail.length; i++) {
-            const px = (trail[i].c + 0.5) * cellSize;
-            const py = (trail[i].r + 0.5) * cellSize;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.strokeStyle = 'rgba(6, 182, 212, 0.48)';
-          ctx.lineWidth = Math.max(2.5, cellSize * 0.08);
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
           ctx.stroke();
-        }
 
-        // Dibujar el Agente Eco-Bot
-        const botX = (renderPos.c + 0.5) * cellSize;
-        const botY = (renderPos.r + 0.5) * cellSize;
-        const botR = cellSize * 0.32;
-
-        ctx.save();
-        ctx.translate(botX, botY);
-        if (spinAnim > 0) {
-          ctx.rotate(spinAnim * Math.PI * 2);
-        }
-
-        // Destello rojo de colisión
-        if (crashFlash > 0) {
+          const angle = Math.atan2(y2 - y1, x2 - x1);
+          const head = 5.5;
           ctx.beginPath();
-          ctx.arc(0, 0, botR * 1.45, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(239, 68, 68, ${crashFlash * 0.65})`;
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+          ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+          ctx.closePath();
           ctx.fill();
         }
 
-        // Chasis del Eco-Bot
+        // 1. Nodo INICIO TURNO
+        const startY = padTop + startH / 2;
+        const startW = Math.min(190, width * 0.6);
         ctx.beginPath();
-        ctx.roundRect(-botR, -botR * 0.85, botR * 2, botR * 1.7, botR * 0.45);
-        ctx.fillStyle = crashFlash > 0.2 ? '#ef4444' : '#06b6d4';
+        ctx.roundRect(cx - startW / 2, startY - startH / 2, startW, startH, startH / 2);
+        ctx.fillStyle = palette.startFill;
         ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#cffafe';
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = palette.startStroke;
         ctx.stroke();
 
-        // Visor oscuro con ojos luminosos
-        ctx.beginPath();
-        ctx.roundRect(-botR * 0.7, -botR * 0.45, botR * 1.4, botR * 0.72, botR * 0.25);
-        ctx.fillStyle = '#0f172a';
-        ctx.fill();
+        ctx.fillStyle = palette.text;
+        ctx.font = `700 ${fontSize}px system-ui`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('INICIO TURNO (Leer Sensores)', cx, startY);
 
-        // Ojos direccionales
-        const eyeOffsetX = agent.dir === 1 ? 3 : agent.dir === 3 ? -3 : 0;
-        const eyeOffsetY = agent.dir === 2 ? 2 : agent.dir === 0 ? -2 : 0;
-        ctx.fillStyle = '#34d399';
-        ctx.beginPath();
-        ctx.arc(-botR * 0.28 + eyeOffsetX, -botR * 0.1 + eyeOffsetY, botR * 0.14, 0, Math.PI * 2);
-        ctx.arc(botR * 0.28 + eyeOffsetX, -botR * 0.1 + eyeOffsetY, botR * 0.14, 0, Math.PI * 2);
-        ctx.fill();
+        let prevBottomY = startY + startH / 2;
 
-        // Antena superior
-        ctx.beginPath();
-        ctx.moveTo(0, -botR * 0.85);
-        ctx.lineTo(0, -botR * 1.18);
-        ctx.strokeStyle = '#67e8f9';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, -botR * 1.22, 3, 0, Math.PI * 2);
-        ctx.fillStyle = '#10b981';
-        ctx.fill();
+        // 2. Cadena de rombos de decisión
+        for (let i = 0; i < n; i++) {
+          const rule = rules[i];
+          const cInfo = CONDITIONS[rule.cond];
+          const aInfo = ACTIONS[rule.act];
+          const isAct = (i === highlightIdx);
 
-        ctx.restore();
+          const cy = padTop + startH + stepH * (i + 0.62);
+          const topY = cy - diamondH / 2;
+          const botY = cy + diamondH / 2;
 
-        // Textos flotantes de recompensa
-        for (let i = floatingTexts.length - 1; i >= 0; i--) {
-          const ft = floatingTexts[i];
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, ft.life);
-          ctx.font = `800 ${Math.round(cellSize * 0.24)}px system-ui`;
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#020617';
-          ctx.fillText(ft.text, ft.x * cellSize + 1, ft.y * cellSize + 1);
-          ctx.fillStyle = ft.color;
-          ctx.fillText(ft.text, ft.x * cellSize, ft.y * cellSize);
-          ctx.restore();
-        }
-      }
-
-      /* -----------------------------------------------------------------------
-         8. GRÁFICA DE EVOLUCIÓN DEL APRENDIZAJE
-         ----------------------------------------------------------------------- */
-      function drawChart() {
-        const canvas = document.getElementById('chartCanvas');
-        const cctx = canvas.getContext('2d');
-        const w = canvas.getBoundingClientRect().width;
-        const h = canvas.getBoundingClientRect().height;
-        if (!w || !h) return;
-
-        cctx.clearRect(0, 0, w, h);
-        cctx.fillStyle = '#0b1120';
-        cctx.fillRect(0, 0, w, h);
-
-        const padL = 38, padR = 14, padT = 14, padB = 22;
-        const plotW = w - padL - padR;
-        const plotH = h - padT - padB;
-
-        if (history.length === 0) {
-          cctx.fillStyle = '#64748b';
-          cctx.font = '12px system-ui';
-          cctx.textAlign = 'center';
-          cctx.fillText('Ejecuta al menos 1 generación para ver la curva de aprendizaje', w / 2, h / 2);
-          return;
-        }
-
-        const data = history.slice(-40);
-        let minY = Math.min(-20, ...data.map(d => d.reward));
-        let maxY = Math.max(40, ...data.map(d => d.reward));
-        if (maxY === minY) { maxY += 10; minY -= 10; }
-
-        const mapX = (i) => padL + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
-        const mapY = (val) => padT + plotH - ((val - minY) / (maxY - minY)) * plotH;
-
-        // Línea Y = 0
-        const y0 = mapY(0);
-        cctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        cctx.setLineDash([4, 4]);
-        cctx.beginPath();
-        cctx.moveTo(padL, y0);
-        cctx.lineTo(w - padR, y0);
-        cctx.stroke();
-        cctx.setLineDash([]);
-
-        // Etiquetas eje Y
-        cctx.fillStyle = '#94a3b8';
-        cctx.font = '10px ui-monospace, monospace';
-        cctx.textAlign = 'right';
-        cctx.fillText(Math.round(maxY), padL - 5, padT + 4);
-        cctx.fillText('0', padL - 5, y0 + 3);
-        cctx.fillText(Math.round(minY), padL - 5, h - padB + 3);
-
-        // Línea de curva
-        cctx.strokeStyle = '#06b6d4';
-        cctx.lineWidth = 2;
-        cctx.beginPath();
-        data.forEach((d, i) => {
-          const px = mapX(i);
-          const py = mapY(d.reward);
-          if (i === 0) cctx.moveTo(px, py);
-          else cctx.lineTo(px, py);
-        });
-        cctx.stroke();
-
-        // Puntos coloreados por resultado
-        data.forEach((d, i) => {
-          const px = mapX(i);
-          const py = mapY(d.reward);
-          cctx.beginPath();
-          cctx.arc(px, py, 3.6, 0, Math.PI * 2);
-          cctx.fillStyle = d.outcome === 'success' ? '#10b981' : d.outcome === 'crash' ? '#ef4444' : '#f59e0b';
-          cctx.fill();
-        });
-
-        // Etiquetas eje X (primera y última generación visible)
-        cctx.fillStyle = '#94a3b8';
-        cctx.textAlign = 'left';
-        cctx.fillText(`Gen ${data[0].gen}`, padL, h - 6);
-        if (data.length > 1) {
-          cctx.textAlign = 'right';
-          cctx.fillText(`Gen ${data[data.length - 1].gen}`, w - padR, h - 6);
-        }
-      }
-
-      /* -----------------------------------------------------------------------
-         9. ACTUALIZACIÓN DE KPIs Y BUCLE DE ANIMACIÓN (60 FPS)
-         ----------------------------------------------------------------------- */
-      function updateKPIs() {
-        document.getElementById('kpiGen').textContent = episode;
-        const rEl = document.getElementById('kpiReward');
-        rEl.textContent = Math.round(episodeReward);
-        rEl.className = 'kpi-value ' + (episodeReward > 0 ? 'emerald' : episodeReward < 0 ? 'red' : '');
-
-        document.getElementById('kpiWaste').textContent = `${collectedWastes.size} / 3`;
-        document.getElementById('kpiCrash').textContent = `${crashCount} / ${MAX_CRASHES}`;
-        document.getElementById('kpiEpsilon').textContent = `${Math.round(getEpsilon(episode) * 100)}%`;
-
-        const outEl = document.getElementById('kpiOutcome');
-        outEl.textContent = lastOutcomeText;
-        outEl.className = 'kpi-value ' + (lastOutcomeType !== 'neutral' ? lastOutcomeType : '');
-      }
-
-      function mainLoop(timestamp) {
-        // Interpolación suave de la posición del robot
-        const lerp = speed === 1 ? 0.28 : 0.65;
-        renderPos.r += (agent.r - renderPos.r) * lerp;
-        renderPos.c += (agent.c - renderPos.c) * lerp;
-
-        if (crashFlash > 0) crashFlash = Math.max(0, crashFlash - 0.06);
-        if (spinAnim > 0) spinAnim = Math.max(0, spinAnim - 0.08);
-
-        for (let i = floatingTexts.length - 1; i >= 0; i--) {
-          floatingTexts[i].y -= 0.022;
-          floatingTexts[i].life -= 0.028;
-          if (floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
-        }
-
-        // Ejecutar pasos si está en reproducción
-        if (isPlaying) {
-          const interval = speed === 1 ? 220 : speed === 5 ? 45 : 16;
-          if (timestamp - lastStepTime >= interval) {
-            lastStepTime = timestamp;
-            const stepsPerTick = speed === 25 ? 4 : 1;
-            for (let i = 0; i < stepsPerTick; i++) {
-              stepSimulation(speed === 25);
-            }
-            if (speed === 25) updateKPIs();
+          // Flecha desde el nodo anterior
+          drawArrow(cx, prevBottomY, cx, topY, i === 0 ? palette.line : palette.noLine);
+          if (i > 0) {
+            ctx.fillStyle = palette.noLine;
+            ctx.font = `800 ${Math.max(8, fontSize - 1.5)}px system-ui`;
+            ctx.textAlign = 'right';
+            ctx.fillText('NO', cx - 5, (prevBottomY + topY) / 2);
           }
+
+          // Rombo de decisión
+          ctx.beginPath();
+          ctx.moveTo(cx, topY);
+          ctx.lineTo(cx + diamondW / 2, cy);
+          ctx.lineTo(cx, botY);
+          ctx.lineTo(cx - diamondW / 2, cy);
+          ctx.closePath();
+          ctx.fillStyle = isAct ? palette.activeFill : palette.diamondFill;
+          ctx.fill();
+          ctx.lineWidth = isAct ? 2.4 : 1.5;
+          ctx.strokeStyle = isAct ? palette.activeStroke : palette.diamondStroke;
+          ctx.stroke();
+
+          ctx.fillStyle = palette.text;
+          ctx.font = `700 ${Math.max(8.5, fontSize - 0.5)}px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`#${i + 1} ${cInfo.short}`, cx, cy);
+
+          // Flecha SÍ hacia rectángulo de acción
+          drawArrow(cx + diamondW / 2, cy, actX, cy, palette.yesLine);
+          ctx.fillStyle = palette.yesLine;
+          ctx.font = `800 ${Math.max(8, fontSize - 1.5)}px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.fillText('SÍ', (cx + diamondW / 2 + actX) / 2, cy - 8);
+
+          // Rectángulo de acción
+          ctx.beginPath();
+          ctx.roundRect(actX, cy - actH / 2, actW, actH, 6);
+          ctx.fillStyle = isAct ? palette.activeFill : palette.actionFill;
+          ctx.fill();
+          ctx.lineWidth = isAct ? 2.4 : 1.5;
+          ctx.strokeStyle = isAct ? palette.activeStroke : palette.actionStroke;
+          ctx.stroke();
+
+          ctx.fillStyle = palette.text;
+          ctx.font = `700 ${Math.max(8.5, fontSize - 0.5)}px system-ui`;
+          ctx.textAlign = 'center';
+          ctx.fillText(aInfo.short, actX + actW / 2, cy);
+
+          // Línea de retorno lateral hacia fin de turno
+          ctx.strokeStyle = palette.yesLine;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(actX + actW, cy);
+          ctx.lineTo(returnX, cy);
+          ctx.stroke();
+
+          prevBottomY = botY;
         }
 
-        drawSim();
-        requestAnimationFrame(mainLoop);
+        // 3. Nodo de cierre: Esperar (Fin de turno)
+        const endY = Math.min(height - padBot - endH / 2, prevBottomY + Math.max(22, stepH * 0.45));
+        drawArrow(cx, prevBottomY, cx, endY - endH / 2, n > 0 ? palette.noLine : palette.line);
+        if (n > 0) {
+          ctx.fillStyle = palette.noLine;
+          ctx.font = `800 ${Math.max(8, fontSize - 1.5)}px system-ui`;
+          ctx.textAlign = 'right';
+          ctx.fillText('NO', cx - 5, (prevBottomY + endY - endH / 2) / 2);
+        }
+
+        const endW = Math.min(165, width * 0.52);
+        ctx.beginPath();
+        ctx.roundRect(cx - endW / 2, endY - endH / 2, endW, endH, endH / 2);
+        ctx.fillStyle = palette.endFill;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = palette.endStroke;
+        ctx.stroke();
+
+        ctx.fillStyle = palette.text;
+        ctx.font = `700 ${fontSize}px system-ui`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Esperar (Fin de turno)', cx, endY);
+
+        // Conector vertical de retorno
+        if (n > 0) {
+          const firstCy = padTop + startH + stepH * 0.62;
+          ctx.strokeStyle = palette.yesLine;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(returnX, firstCy);
+          ctx.lineTo(returnX, endY);
+          ctx.stroke();
+          drawArrow(returnX, endY, cx + endW / 2 + 2, endY, palette.yesLine);
+        }
+      }
+
+      function drawFlow() {
+        const rect = flowCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        renderFlowDiagram(fctx, rect.width, rect.height, {
+          lightTheme: false,
+          highlightIdx: activeRuleIdx
+        });
       }
 
       /* -----------------------------------------------------------------------
-         10. EVENTOS DE INTERFAZ (Controles, Sliders, Presets, Copiar, Modal)
+         10. EXPORTAR PNG NÍTIDO PARA DIAPOSITIVA 1 (SYSTEM CARD)
          ----------------------------------------------------------------------- */
-      const btnPlayPause = document.getElementById('btnPlayPause');
-      function setPlaying(state) {
-        isPlaying = state;
-        btnPlayPause.textContent = isPlaying ? '⏸ Pausar' : '▶ Iniciar';
-      }
+      function downloadPNG() {
+        const team = (document.getElementById('teamName').value || 'Equipo Sin Nombre').trim();
+        const exportW = 1000;
+        const exportH = Math.max(760, 260 + rules.length * 68);
 
-      btnPlayPause.addEventListener('click', () => setPlaying(!isPlaying));
+        const off = document.createElement('canvas');
+        off.width = exportW;
+        off.height = exportH;
+        const octx = off.getContext('2d');
 
-      document.getElementById('btnStep').addEventListener('click', () => {
-        setPlaying(false);
-        stepSimulation(false);
-      });
+        // Fondo blanco limpio para pegar en Google Slides
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, exportW, exportH);
 
-      document.getElementById('btnTrain15').addEventListener('click', () => {
-        setPlaying(false);
-        const targetEpisode = episode + 15;
-        let safety = 0;
-        while (episode < targetEpisode && safety < 2000) {
-          stepSimulation(true);
-          safety++;
+        // Cabecera estilo System Card
+        octx.fillStyle = '#0f172a';
+        octx.fillRect(0, 0, exportW, 92);
+
+        octx.fillStyle = '#38bdf8';
+        octx.font = '800 14px system-ui';
+        octx.textAlign = 'left';
+        octx.fillText('SYSTEM CARD · GUARDIÁN ECO-BOT · FASE A (CYR.3.H.3)', 28, 32);
+
+        octx.fillStyle = '#ffffff';
+        octx.font = '800 24px system-ui';
+        octx.fillText(`Árbol de Decisiones — ${team}`, 28, 66);
+
+        // Sello de estado
+        const statusText = verified ? '✅ Patrulla Verificada (4/4 residuos)' : '🧪 En pruebas (Sin verificar aún)';
+        octx.fillStyle = verified ? '#10b981' : '#f59e0b';
+        octx.beginPath();
+        octx.roundRect(exportW - 310, 26, 282, 40, 20);
+        octx.fill();
+        octx.fillStyle = '#022c22';
+        octx.font = '800 14px system-ui';
+        octx.textAlign = 'center';
+        octx.fillText(statusText, exportW - 169, 51);
+
+        // Área izquierda: Diagrama de flujo
+        const diagW = 610;
+        const diagH = exportH - 120;
+        octx.save();
+        octx.translate(20, 106);
+        renderFlowDiagram(octx, diagW, diagH, { lightTheme: true, topOffset: 16 });
+        octx.restore();
+
+        // Área derecha: Resumen de reglas
+        const sideX = 650;
+        const sideW = 326;
+        octx.fillStyle = '#f8fafc';
+        octx.strokeStyle = '#cbd5e1';
+        octx.lineWidth = 1.5;
+        octx.beginPath();
+        octx.roundRect(sideX, 114, sideW, exportH - 140, 12);
+        octx.fill();
+        octx.stroke();
+
+        octx.fillStyle = '#0f172a';
+        octx.font = '800 15px system-ui';
+        octx.textAlign = 'left';
+        octx.fillText('Reglas por prioridad (SI / ENTONCES)', sideX + 16, 144);
+
+        let ry = 176;
+        if (rules.length === 0) {
+          octx.fillStyle = '#64748b';
+          octx.font = '600 13px system-ui';
+          octx.fillText('Sin reglas configuradas.', sideX + 16, ry);
+        } else {
+          rules.forEach((r, i) => {
+            octx.fillStyle = '#0284c7';
+            octx.font = '800 12px system-ui';
+            octx.fillText(`#${i + 1} [${CONDITIONS[r.cond].sensor}]`, sideX + 16, ry);
+            octx.fillStyle = '#1e293b';
+            octx.font = '600 12px system-ui';
+            octx.fillText(`SI: ${CONDITIONS[r.cond].label}`, sideX + 16, ry + 17);
+            octx.fillStyle = '#059669';
+            octx.font = '700 12px system-ui';
+            octx.fillText(`→ ${ACTIONS[r.act].label}`, sideX + 16, ry + 34);
+            ry += 56;
+          });
         }
-        renderPos.r = agent.r;
-        renderPos.c = agent.c;
-        updateKPIs();
-        drawChart();
-        drawSim();
-      });
 
-      document.getElementById('btnReset').addEventListener('click', () => {
-        setPlaying(false);
-        resetBrain();
-      });
+        // Descarga directa
+        const link = document.createElement('a');
+        link.download = 'diagrama-ecobot-fase-a.png';
+        link.href = off.toDataURL('image/png');
+        link.click();
 
-      document.getElementById('mapSelect').addEventListener('change', (e) => {
-        currentMapIdx = parseInt(e.target.value, 10);
-        setPlaying(false);
-        resetBrain();
-      });
-
-      document.getElementById('toggleBrain').addEventListener('change', (e) => {
-        showBrain = e.target.checked;
-        document.getElementById('brainToggleLabel').classList.toggle('active', showBrain);
-        drawSim();
-      });
-
-      // Botones de velocidad
-      document.querySelectorAll('.speed-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          speed = parseInt(btn.dataset.speed, 10);
-        });
-      });
-
-      // Sliders de recompensas
-      const sliderBindings = [
-        { id: 'slWaste',   valId: 'valWaste',   key: 'waste' },
-        { id: 'slGoal',    valId: 'valGoal',    key: 'goal' },
-        { id: 'slExplore', valId: 'valExplore', key: 'explore' },
-        { id: 'slStep',    valId: 'valStep',    key: 'step' },
-        { id: 'slCrash',   valId: 'valCrash',   key: 'crash' }
-      ];
-
-      function formatSliderBadge(el, val) {
-        el.textContent = val > 0 ? `+${val}` : `${val}`;
-        el.className = 'slider-val ' + (val > 0 ? 'val-pos' : val < 0 ? 'val-neg' : 'val-zero');
+        showExportFeedback('✓ PNG descargado: diagrama-ecobot-fase-a.png');
       }
 
-      function syncSlidersUI() {
-        sliderBindings.forEach(b => {
-          const sl = document.getElementById(b.id);
-          const badge = document.getElementById(b.valId);
-          sl.value = rewards[b.key];
-          formatSliderBadge(badge, rewards[b.key]);
-        });
-      }
-
-      function clearPresetHighlight() {
-        document.querySelectorAll('.preset-btn').forEach(b => {
-          b.classList.remove('active-preset', 'active-trap');
-        });
-      }
-
-      sliderBindings.forEach(b => {
-        document.getElementById(b.id).addEventListener('input', (e) => {
-          const val = parseInt(e.target.value, 10);
-          rewards[b.key] = val;
-          formatSliderBadge(document.getElementById(b.valId), val);
-          clearPresetHighlight();
-        });
-      });
-
-      document.getElementById('btnApplyReset').addEventListener('click', () => {
-        setPlaying(false);
-        resetBrain();
-      });
-
-      // Presets rápidos
-      function applyPreset(presetKey, btnId, activeClass) {
-        rewards = { ...PRESETS[presetKey] };
-        syncSlidersUI();
-        clearPresetHighlight();
-        document.getElementById(btnId).classList.add(activeClass);
-        setPlaying(false);
-        resetBrain();
-      }
-
-      document.getElementById('presetBalanced').addEventListener('click', () => applyPreset('balanced', 'presetBalanced', 'active-preset'));
-      document.getElementById('presetFear').addEventListener('click', () => applyPreset('fear', 'presetFear', 'active-trap'));
-      document.getElementById('presetLoop').addEventListener('click', () => applyPreset('loop', 'presetLoop', 'active-trap'));
-
-      // Copiar Tabla para Diapositiva 3 (System Card)
-      document.getElementById('btnCopy').addEventListener('click', () => {
-        const gen1 = history.length > 0 ? history[0] : null;
-        const last = history.length > 0 ? history[history.length - 1] : null;
-        const best = history.length > 0 ? history.reduce((a, b) => (b.reward > a.reward ? b : a), history[0]) : null;
-
-        const fmtSign = (n) => (n > 0 ? `+${n}` : `${n}`);
-        const summary = [
-          '=== SYSTEM CARD DEL ECO-BOT · DIAPOSITIVA 3 (APRENDIZAJE POR REFUERZO) ===',
-          `Escenario: ${MAPS[currentMapIdx].name}`,
+      function copyRulesText() {
+        const team = (document.getElementById('teamName').value || 'Equipo Sin Nombre').trim();
+        const lines = [
+          `SYSTEM CARD · GUARDIÁN ECO-BOT · FASE A (CYR.3.H.3)`,
+          `Equipo: ${team}`,
+          `Estado: ${verified ? 'Patrulla Verificada (4/4 residuos)' : 'En pruebas'}`,
           '',
-          'TABLA DE RECOMPENSAS Y PENALIZACIONES:',
-          `- Recoger residuo: ${fmtSign(rewards.waste)}`,
-          `- Completar ruta (Meta): ${fmtSign(rewards.goal)}`,
-          `- Explorar casilla nueva: ${fmtSign(rewards.explore)}`,
-          `- Coste/premio por paso: ${fmtSign(rewards.step)}`,
-          `- Penalización por colisión: ${fmtSign(rewards.crash)}`,
-          '',
-          'RESULTADOS DEL ENTRENAMIENTO:',
-          gen1 ? `- Generación 1: ${gen1.reward} pts (${gen1.outcome === 'success' ? 'Éxito' : gen1.outcome === 'crash' ? 'Choque' : 'Timeout'}, ${gen1.wastes}/3 residuos)` : '- Generación 1: Sin datos aún',
-          last ? `- Última Generación (Gen ${last.gen}): ${last.reward} pts (${last.outcome === 'success' ? 'Ruta completada' : last.outcome === 'crash' ? 'Choque' : 'Timeout'}, ${last.wastes}/3 residuos)` : '- Última Generación: Sin datos aún',
-          best ? `- Mejor resultado (Gen ${best.gen}): ${best.reward} pts (${best.wastes}/3 residuos)` : '',
-          `- ¿Se evitó el Reward Hacking?: ${hackingDetected ? 'NO (Se detectó trampa de giro/bucle)' : 'SÍ (Comportamiento alineado)'}`
-        ].filter(Boolean).join('\n');
+          'REGLAS DEL AGENTE SIMPLE (evaluadas de arriba a abajo):'
+        ];
+        if (rules.length === 0) {
+          lines.push('(Sin reglas configuradas)');
+        } else {
+          rules.forEach((r, i) => {
+            lines.push(`${i + 1}. SI [${CONDITIONS[r.cond].sensor}] ${CONDITIONS[r.cond].label} → ENTONCES ${ACTIONS[r.act].label}`);
+          });
+        }
 
-        // Método compatible con iframes de Google Sites (sin alert ni bloqueos de Clipboard API)
         const ta = document.createElement('textarea');
-        ta.value = summary;
+        ta.value = lines.join('\n');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
-          const fb = document.getElementById('copyFeedback');
-          fb.textContent = '✓ ¡Copiado al portapapeles! Pégalo en tu Diapositiva 3.';
-          setTimeout(() => { fb.textContent = ''; }, 3500);
+          showExportFeedback('✓ Reglas copiadas al portapapeles.');
         } catch (err) {
-          document.getElementById('copyFeedback').textContent = 'No se pudo copiar automáticamente.';
+          showExportFeedback('No se pudo copiar automáticamente.');
         }
         document.body.removeChild(ta);
+      }
+
+      function showExportFeedback(msg) {
+        const el = document.getElementById('exportFeedback');
+        el.textContent = msg;
+        setTimeout(() => { el.textContent = ''; }, 3200);
+      }
+
+      /* -----------------------------------------------------------------------
+         11. ANIMACIÓN SUAVE (PARTÍCULAS Y DESTELLOS) + REDIMENSIONADO HiDPI
+         ----------------------------------------------------------------------- */
+      function resizeAll() {
+        const dpr = window.devicePixelRatio || 1;
+        [simCanvas, flowCanvas].forEach(cv => {
+          const r = cv.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            cv.width = Math.round(r.width * dpr);
+            cv.height = Math.round(r.height * dpr);
+            cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        });
+        drawSim();
+        drawFlow();
+      }
+
+      function animFrame() {
+        let dirty = false;
+        if (crashFlash > 0) {
+          crashFlash = Math.max(0, crashFlash - 0.05);
+          dirty = true;
+        }
+        if (particles.length > 0) {
+          for (let i = particles.length - 1; i >= 0; i--) {
+            particles[i].x += particles[i].vx;
+            particles[i].y += particles[i].vy;
+            particles[i].life -= 0.04;
+            if (particles[i].life <= 0) particles.splice(i, 1);
+          }
+          dirty = true;
+        }
+        if (floatingText && floatingText.life > 0) {
+          floatingText.y -= 0.015;
+          floatingText.life -= 0.025;
+          dirty = true;
+        }
+        if (dirty) drawSim();
+        requestAnimationFrame(animFrame);
+      }
+
+      /* -----------------------------------------------------------------------
+         12. EVENTOS DE INTERFAZ
+         ----------------------------------------------------------------------- */
+      document.getElementById('btnAddRule').addEventListener('click', () => {
+        const fb = document.getElementById('builderFeedback');
+        fb.textContent = '';
+        if (rules.length >= 8) {
+          fb.textContent = 'Máximo 8 reglas permitidas.';
+          return;
+        }
+        const cond = document.getElementById('selCondition').value;
+        const act = document.getElementById('selAction').value;
+        if (rules.some(r => r.cond === cond && r.act === act)) {
+          fb.textContent = 'Esa regla exacta ya existe en tu mazo.';
+          return;
+        }
+        rules.push({ cond, act });
+        resetSim(false);
       });
 
-      // Modal de Ayuda
-      const helpModal = document.getElementById('helpModal');
-      const closeModal = () => helpModal.classList.remove('open');
-      document.getElementById('btnHelp').addEventListener('click', () => helpModal.classList.add('open'));
-      document.getElementById('btnCloseHelp').addEventListener('click', closeModal);
-      document.getElementById('btnCloseHelpBottom').addEventListener('click', closeModal);
-      helpModal.addEventListener('click', (e) => {
-        if (e.target === helpModal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
+      document.getElementById('rulesList').addEventListener('click', (e) => {
+        const moveBtn = e.target.closest('[data-move]');
+        if (moveBtn) {
+          const idx = parseInt(moveBtn.dataset.idx, 10);
+          const dir = moveBtn.dataset.move;
+          if (dir === 'up' && idx > 0) {
+            [rules[idx - 1], rules[idx]] = [rules[idx], rules[idx - 1]];
+            resetSim(false);
+          } else if (dir === 'down' && idx < rules.length - 1) {
+            [rules[idx + 1], rules[idx]] = [rules[idx], rules[idx + 1]];
+            resetSim(false);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          const idx = parseInt(delBtn.dataset.del, 10);
+          rules.splice(idx, 1);
+          resetSim(false);
+        }
       });
 
-      // Inicialización
-      window.addEventListener('resize', resizeCanvases);
+      // Presets
+      function loadPreset(key) {
+        rules = PRESETS[key].map(r => ({ ...r }));
+        document.getElementById('builderFeedback').textContent = '';
+        resetSim(false);
+      }
+      document.getElementById('presetEmpty').addEventListener('click', () => loadPreset('empty'));
+      document.getElementById('presetPriority').addEventListener('click', () => loadPreset('priority'));
+      document.getElementById('presetNoBrakes').addEventListener('click', () => loadPreset('noBrakes'));
+      document.getElementById('presetDUA').addEventListener('click', () => loadPreset('dua'));
+
+      // Controles de simulación
+      document.getElementById('btnPlay').addEventListener('click', startLoop);
+      document.getElementById('btnPause').addEventListener('click', stopLoop);
+      document.getElementById('btnStep').addEventListener('click', () => {
+        stopLoop();
+        if (simFinished) resetSim(verified);
+        executeTurn();
+      });
+      document.getElementById('btnReset').addEventListener('click', () => resetSim(verified));
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          speed = parseInt(btn.dataset.speed, 10);
+          if (isRunning) {
+            stopLoop();
+            startLoop();
+          }
+        });
+      });
+
+      // Exportación
+      document.getElementById('btnDownloadPNG').addEventListener('click', downloadPNG);
+      document.getElementById('btnCopyText').addEventListener('click', copyRulesText);
+
+      // Modal DUA
+      const modal = document.getElementById('helpModal');
+      const closeHelp = () => modal.classList.remove('open');
+      document.getElementById('btnHelp').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('btnCloseHelp').addEventListener('click', closeHelp);
+      document.getElementById('btnCloseHelpOk').addEventListener('click', closeHelp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeHelp(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeHelp(); });
+
+      // Inicio
+      window.addEventListener('resize', resizeAll);
       window.onload = function () {
-        syncSlidersUI();
-        resetBrain();
-        resizeCanvases();
-        requestAnimationFrame(mainLoop);
+        resetSim(false);
+        resizeAll();
+        requestAnimationFrame(animFrame);
       };
     })();
   </script>
